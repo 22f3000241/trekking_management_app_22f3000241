@@ -9,7 +9,6 @@ from seed import seed_database
 from routes.auth import auth_bp
 
 
-
 app=None
 
 def create_app():
@@ -27,6 +26,7 @@ def create_app():
 
 app=create_app()
 
-
 if __name__ == '__main__':
     app.run(debug=True)
+
+
