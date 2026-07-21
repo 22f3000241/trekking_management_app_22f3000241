@@ -4,6 +4,7 @@ from flask import Blueprint,jsonify,request,session
 from models import User,Trek
 from datetime import datetime
 from extensions import db
+from werkzeug.security import check_password_hash,generate_password_hash
 
 admin_bp = Blueprint("admin",__name__)
 
@@ -195,3 +196,142 @@ def delete_trek(trek_id):
     db.session.commit()
 
     return jsonify({"message":"Trek deleted successfully"}),200
+
+
+
+@admin_bp.route("/api/admin/create-staff", methods=["POST"])
+def create_staff():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        
+        return jsonify({"message": "Please login"}),401
+    
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403 
+    
+    
+    data = request.get_json() or {}
+    name = data.get("name")
+    email = data.get("email")
+    password = data.get("password")
+    contact_number = data.get("contact_number")
+    #role = data.get("role")
+
+    if not all([name,email,password,contact_number]):
+        return jsonify({"message": "All required fields must be provided."}),400
+
+    existing_user = User.query.filter_by(email=email).first()
+
+    if existing_user:
+        return jsonify({
+            "message": "Email already exits."
+        }),409
+    
+    hashed_password = generate_password_hash(password)
+
+    new_staff = User(name=name,email=email,password=hashed_password,contact_number=contact_number,role="staff")
+
+    db.session.add(new_staff)
+    db.session.commit()
+
+    return jsonify({"message": "Staff created successfully","staff_id": new_staff.id}),201
+    
+
+@admin_bp.route("/api/admin/staff", methods=["GET"])
+def get_staff():
+    user_id = session.get("user_id")
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+    user = User.query.get(user_id)
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403  
+    
+    staffs = User.query.filter_by(role="staff").all()
+    
+    staff_list=[]
+
+    for staff in staffs:
+        staff_list.append({"id": staff.id,"name": staff.name,"email": staff.email,"password": staff.password,"contact_number": staff.contact_number,"experience_years": staff.experience_years,"specialization": staff.specialization,"is_active": staff.is_active,"is_blacklisted": staff.is_blacklisted})
+    
+
+    return jsonify(staff_list),200
+
+
+@admin_bp.route("/api/admin/update-staff/<int:staff_id>", methods=["PUT"])
+def update_staff(staff_id):
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+    
+    user = User.query.get(user_id)
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403
+    
+    # staff members
+    staff = User.query.filter_by(id=staff_id).first()
+    if staff is None:
+        return jsonify({"message": "Staff not found"}),404
+    
+    data = request.get_json() or {}
+
+    new_email = data.get("email",staff.email)
+    if new_email!=staff.email:
+        existing_user = User.query.filter_by(email=new_email).first()
+
+        if existing_user:
+            return jsonify({"message": "Email already exists"}),409
+    
+    staff.email = new_email
+    #other fields
+    staff.name = data.get("name",staff.name)
+    #staff.password = data.get("password",staff.password)
+    staff.contact_number = data.get("contact_number",staff.contact_number)
+    staff.is_active=data.get("is_active",staff.is_active)
+    staff.is_blacklisted = data.get("is_blacklisted",staff.is_blacklisted)
+    staff.experience_years=data.get("experience_years",staff.experience_years)
+    staff.specialization = data.get("specialization",staff.specialization)
+
+    db.session.commit()
+
+    return jsonify({"message": "Staff updated successfully","staff_id": staff.id}),200
+
+
+
+@admin_bp.route("/api/admin/delete-staff/<int:staff_id>", methods=["DELETE"])
+def delete_staff(staff_id):
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+    
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403
+    
+    staff = User.query.filter_by(id=staff_id,role="staff").first()
+    if staff is None:
+        return jsonify({"message": "Staff not found"}),404
+    
+    db.session.delete(staff)
+    db.session.commit()
+
+    return jsonify({"message":" Staff deleted successfully"}),200
