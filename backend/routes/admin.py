@@ -107,3 +107,91 @@ def read_trek():
 
     return jsonify(trek_list),200
 
+
+
+@admin_bp.route("/api/admin/update-trek/<int:trek_id>", methods=["PUT"])
+def update_trek(trek_id):
+    #Auth
+    user_id = session.get("user_id")
+    
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+    
+    # user
+    user = User.query.get(user_id)
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    
+    #authori
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403
+    
+    # finding trek
+    trek = Trek.query.get(trek_id)
+    if trek is None:
+        return jsonify({"message": "Trek not found"}),404
+    # request data
+    data = request.get_json() or {}
+    #if name is provided update it . otherwise keep the existing value
+    trek.name = data.get("name",trek.name)
+    trek.location = data.get("location",trek.location)
+    trek.difficulty = data.get("difficulty",trek.difficulty)
+    trek.duration_days =data.get("duration_days",trek.duration_days)
+    trek.total_slots = data.get("total_slots",trek.total_slots)
+    trek.available_slots = data.get("available_slots", trek.available_slots)
+    trek.assigned_staff_id = data.get("assigned_staff_id", trek.assigned_staff_id)
+    trek.status = data.get("status", trek.status)
+    start_date = data.get("start_date")
+    end_date = data.get("end_date")
+
+    if start_date:
+        try:
+            trek.start_date = datetime.strptime(start_date, "%Y-%m-%d").date()
+        except ValueError:
+            return jsonify({"message": "start_date must be in YYYY-MM-DD format"}),400
+    if end_date:
+        try:
+            trek.end_date = datetime.strptime(end_date, "%Y-%m-%d").date()
+        except ValueError:
+            return jsonify({"message": "end_date must be in YYYY-MM-DD format"}),400
+        
+    #validate date..
+    if trek.end_date < trek.start_date:
+        return jsonify({"message": "End date cannot be before start date"}),400
+
+    db.session.commit()
+
+    return jsonify({"message": "Trek updated successfully","trek_id": trek.id}),200
+
+
+
+
+
+@admin_bp.route("/api/admin/delete-trek/<int:trek_id>", methods=["DELETE"])
+def delete_trek(trek_id):
+    #Auth
+    user_id = session.get("user_id")
+    
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+    
+    # user
+    user = User.query.get(user_id)
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    
+    #authori
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403
+    
+    # finding trek
+    trek = Trek.query.get(trek_id)
+    if trek is None:
+        return jsonify({"message": "Trek not found"}),404
+    
+    db.session.delete(trek)
+    db.session.commit()
+
+    return jsonify({"message":"Trek deleted successfully"}),200
