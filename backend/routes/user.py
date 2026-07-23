@@ -1,3 +1,128 @@
 #Available Treks,Book Trek,Booking History,Profile
 
+from flask import Blueprint,jsonify,request,session
+from models import User,Trek,Booking
+from datetime import datetime
+from extensions import db
+from werkzeug.security import check_password_hash,generate_password_hash
+user_bp = Blueprint("user",__name__)
+
+@user_bp.route("/api/bookings", methods=["POST"])
+def create_booking():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+    
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    
+    if user.role != "trekker":
+        return jsonify({"message": "Access denied"}),403
+
+    data = request.get_json() or {}
+
+    if not trek_id:
+        return jsonify({"message": "trek_id is required"}),400
+    
+    trek_id = data.get("trek_id") 
+
+    
+
+    trek = Trek.query.get(trek_id)
+
+    if trek is None:
+        return jsonify({"message": "Trek not found"}),404
+    
+    existing = Booking.query.filter_by(user_id=user_id,trek_id=trek_id).first()
+
+    if trek.status != "AVAILABLE":
+        return jsonify({"message": "Trek is not available"}), 400
+
+    if trek.available_slots<=0:
+        return jsonify({"message":"No slots available"}),400
+
+    if existing:
+        return jsonify({"message": "You have already booked this trek"}), 400
+
+    book = Booking(user_id=user_id,trek_id=trek.id)
+
+    try:
+
+        db.session.add(book)
+        trek.available_slots-=1
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        return jsonify({"message": "Booking Failed"}),500
+
+
+    
+        
+@user_bp.route("/api/bookings", methods=["GET"])
+def view_bookings():
+
+    user_id = session.get("user_id")
+    
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+        
+    user = User.query.get(user_id)
+    
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+        
+    if user.role != "trekker":
+        return jsonify({"message": "Access denied"}),403
+    
+
+    booked = Booking.query.filter_by(user_id=user_id).all()
+
+    result=[]
+
+    for booking in booked:
+        result.append({"booking_id":booking.id,"trek_name":booking.trek.name, "location": booking.trek.location,"booking_date": booking.booking_date.strftime("%Y-%m-%d"), "status":booking.status})
+
+
+    return jsonify(result),200
+
+
+
+
+@user_bp.route("/api/bookings/<int:booking_id>", methods=["DELETE"])
+def cancel_booking(booking_id):
+    user_id = session.get("user_id")
+        
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+            
+    user = User.query.get(user_id)
+        
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+            
+    if user.role != "trekker":
+        return jsonify({"message": "Access denied"}),403
+
+    
+    booking = Booking.query.get(booking_id)
+
+    if booking is None:
+        return jsonify({"message": "Booking not found"}),404
+
+    if booking.user_id != user_id:
+        return jsonify({"message": "Access denied"}), 403
+
+    booking.trek.available_slots +=1
+    db.session.delete(booking)
+    db.session.commit()
+
+    return jsonify({"Booking cancelled Sucessfully"}),200
+    
 

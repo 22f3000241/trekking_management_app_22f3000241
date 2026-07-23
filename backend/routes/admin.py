@@ -1,7 +1,7 @@
 #Create Trek,Delete Trek,Create Staff,Dashboard
 
 from flask import Blueprint,jsonify,request,session
-from models import User,Trek
+from models import User,Trek,Booking
 from datetime import datetime
 from extensions import db
 from werkzeug.security import check_password_hash,generate_password_hash
@@ -335,3 +335,33 @@ def delete_staff(staff_id):
     db.session.commit()
 
     return jsonify({"message":" Staff deleted successfully"}),200
+
+
+
+@admin_bp.route("/api/admin/dashboard", methods=["GET"])
+def admin_dashboard():
+    user_id = session.get("user_id")
+ 
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+    
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+    
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403
+
+    total_treks = Trek.query.count()
+
+    total_staff = User.query.filter_by(role="staff").count()
+
+    total_trekkers = User.query.filter_by(role="trekker").count()
+
+    booking_count = Booking.query.count()
+
+    return jsonify({"total_staff":total_staff, "total_trekkers":total_trekkers, "total_bookings":booking_count,"total_treks":total_treks}),200
+
+

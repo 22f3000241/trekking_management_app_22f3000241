@@ -8,6 +8,7 @@ from seed import seed_database
 
 from routes.auth import auth_bp
 from routes.admin import admin_bp
+from routes.user import user_bp
 
 
 app=None
@@ -19,6 +20,7 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(user_bp)
     db.init_app(app)
     with app.app_context():
         db.create_all()
