@@ -9,6 +9,8 @@ from seed import seed_database
 from routes.auth import auth_bp
 from routes.admin import admin_bp
 from routes.user import user_bp
+from routes.staff import staff_bp
+
 
 
 app=None
@@ -21,6 +23,7 @@ def create_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(user_bp)
+    app.register_blueprint(staff_bp)
     db.init_app(app)
     with app.app_context():
         db.create_all()

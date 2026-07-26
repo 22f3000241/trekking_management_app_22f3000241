@@ -124,5 +124,5 @@ def cancel_booking(booking_id):
     db.session.commit()
 
     return jsonify({"Booking cancelled Sucessfully"}),200
-    
+  
 
