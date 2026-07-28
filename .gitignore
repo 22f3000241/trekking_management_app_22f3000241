@@ -16,3 +16,5 @@ backend/instance/
 # Vue
 frontend/node_modules/
 frontend/dist/
+
+#.\venv\Scripts\Activate.ps1
