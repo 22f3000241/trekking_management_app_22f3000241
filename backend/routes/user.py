@@ -7,6 +7,18 @@ from extensions import db
 from werkzeug.security import check_password_hash,generate_password_hash
 user_bp = Blueprint("user",__name__)
 
+@user_bp.route("/api/treks",methods=["GET"])
+def view_available_treks():
+
+    treks=Trek.query.filter_by(status="OPEN").all()
+
+    results=[]
+
+    for trek in treks:
+        results.append({"id": trek.id,"name": trek.name, "location": trek.location,"difficulty": trek.difficulty,"duration_days": trek.duration_days,"available_slots": trek.available_slots, "start_date": str(trek.start_date),"end_date": str(trek.end_date)})
+    return jsonify(results),200
+
+
 @user_bp.route("/api/bookings", methods=["POST"])
 def create_booking():
     user_id = session.get("user_id")

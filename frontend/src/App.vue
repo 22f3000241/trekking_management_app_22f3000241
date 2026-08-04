@@ -1,12 +1,11 @@
 <script setup>
-const trek = "Everest Base Camp";
-const fee = 25000;
-const slots = 15;
+import Navbar from "./components/Navbar.vue";
 </script>
 
 <template>
-  <p>Trek:{{ trek }}</p>
-  <p>Fee:{{ fee }}</p>
-  <p>Remaining slots:{{ slots }}</p>
-  <p>Double Fee:{{ 2 * fee }}</p>
+  <Navbar />
+  <h1>Trekking Management</h1>
+  <br />
+
+  <router-view />
 </template>

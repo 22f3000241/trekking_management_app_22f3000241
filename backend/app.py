@@ -1,4 +1,5 @@
 from flask import Flask
+from flask_cors import CORS
 
 from extensions import db
 
@@ -17,6 +18,8 @@ app=None
 
 def create_app():
     app=Flask(__name__)
+    CORS(
+    app,origins=["http://localhost:5173"],supports_credentials=True)
     app.secret_key="your_secret_key_here"
     app.config["SQLALCHEMY_DATABASE_URI"]="sqlite:///management_app.sqlite3"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
