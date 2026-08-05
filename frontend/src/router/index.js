@@ -6,11 +6,18 @@ import Treks from "../pages/Treks.vue";
 import AdminDashboard from "../pages/AdminDashboard.vue";
 import TrekkerDashboard from "../pages/TrekkerDashboard.vue";
 import StaffDashboard from "../pages/StaffDashboard.vue";
+import AdminTreks from "../pages/AdminTreks.vue";
+import Home from "../pages/Home.vue";
+import CreateTrek from "../pages/CreateTrek.vue";
 
 const router = createRouter({
   history: createWebHistory(),
 
   routes: [
+    {
+      path: "/",
+      component: Home,
+    },
     {
       path: "/login",
       component: Login,
@@ -28,12 +35,20 @@ const router = createRouter({
       component: AdminDashboard,
     },
     {
-      TrekkerDashboard: "/trekker",
+      path: "/trekker",
       component: TrekkerDashboard,
     },
     {
-      StaffDashboard: "/staff",
+      path: "/staff",
       component: StaffDashboard,
+    },
+    {
+      path: "/admin/treks",
+      component: AdminTreks,
+    },
+    {
+      path: "/admin/create-trek",
+      component: CreateTrek,
     },
   ],
 });

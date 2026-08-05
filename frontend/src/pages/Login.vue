@@ -11,7 +11,7 @@ const password = ref("");
 async function login() {
   try {
     const response = await axios.post(
-      "http://127.0.0.1:5000/api/login",
+      "http://localhost:5000/api/login",
       { email: email.value, password: password.value },
       { withCredentials: true },
     );
