@@ -9,6 +9,9 @@ import StaffDashboard from "../pages/StaffDashboard.vue";
 import AdminTreks from "../pages/AdminTreks.vue";
 import Home from "../pages/Home.vue";
 import CreateTrek from "../pages/CreateTrek.vue";
+import UpdateTrek from "../pages/UpdateTrek.vue";
+import Participants from "../pages/Participants.vue";
+import UpdateStaffTrek from "../pages/UpdateStaffTrek.vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -49,6 +52,18 @@ const router = createRouter({
     {
       path: "/admin/create-trek",
       component: CreateTrek,
+    },
+    {
+      path: "/admin/update-trek/:id",
+      component: UpdateTrek,
+    },
+    {
+      path: "/staff/participants/:id",
+      component: Participants,
+    },
+    {
+      path: "/staff/update-trek/:id",
+      component: UpdateStaffTrek,
     },
   ],
 });

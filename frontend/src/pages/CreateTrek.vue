@@ -20,7 +20,8 @@ async function createTrek() {
     !location.value ||
     !difficulty.value ||
     !durationDays.value ||
-    !totalSlots.value | !startDate.value ||
+    !totalSlots.value ||
+    !startDate.value ||
     !endDate.value ||
     !assignedStaffId.value
   ) {

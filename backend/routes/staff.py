@@ -82,7 +82,7 @@ def view_participants(trek_id):
             "payment_status":books.payment_status
 
         })
-    return jsonify({results}),200
+    return jsonify(results),200
 
 
 

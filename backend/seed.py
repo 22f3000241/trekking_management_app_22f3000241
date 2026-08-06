@@ -26,9 +26,9 @@ def create_sample_treks():
         guides=User.query.filter_by(role="staff").all()
 
         treks=[
-            Trek(name="Munnar Hills Trek",location="Munnar,Kerala",difficulty="Moderate",duration_days=2,total_slots=5,available_slots=20,status="OPEN",start_date=date(2026,10,27),end_date=date(2026,10,29),assigned_staff_id=guides[0].id),
+            Trek(name="Munnar Hills Trek",location="Munnar,Kerala",difficulty="Moderate",duration_days=2,total_slots=20,available_slots=20,status="OPEN",start_date=date(2026,10,27),end_date=date(2026,10,29),assigned_staff_id=guides[0].id),
 
-            Trek(name="Wayanad Forest Trek",location="Wayanad, Kerala",difficulty="Hard",duration_days=3,total_slots=15,available_slots=20,status="OPEN",start_date=date(2026,11,1),end_date=date(2026,11,3),assigned_staff_id=guides[1].id),
+            Trek(name="Wayanad Forest Trek",location="Wayanad, Kerala",difficulty="Hard",duration_days=3,total_slots=20,available_slots=20,status="OPEN",start_date=date(2026,11,1),end_date=date(2026,11,3),assigned_staff_id=guides[1].id),
 
             Trek(name="Agasthyakoodam Trek",location="Thiruvananthapuram, Kerala",difficulty="Hard",duration_days=4,total_slots=10,available_slots=10,status="OPEN",start_date=date(2026, 11, 15),end_date=date(2026, 11, 19),assigned_staff_id=guides[2].id
             ),
@@ -64,10 +64,27 @@ def create_sample_treks():
         db.session.commit()
 
 
+def create_trekkers():
+    if User.query.filter_by(role="trekker").count() == 0:
+        trekkers = [
+            User(
+                name="John Trekker",
+                email="john@gmail.com",
+                password=generate_password_hash("trekker123"),
+                role="trekker",
+                contact_number="9876543210"
+            ),
+            User(
+                name="Alice Trekker",
+                email="alice@gmail.com",
+                password=generate_password_hash("trekker456"),
+                role="trekker",
+                contact_number="9876543211"
+            )
+        ]
 
-        
-        
-
+        db.session.add_all(trekkers)
+        db.session.commit()
 
 
 # manager function 
@@ -75,3 +92,4 @@ def seed_database():
     create_admin()
     create_staff()
     create_sample_treks()
+    create_trekkers()

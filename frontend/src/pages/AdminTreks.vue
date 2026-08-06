@@ -83,7 +83,9 @@ onMounted(() => {
 
     <p>Status : {{ trek.status }}</p>
 
-    <button>Edit</button>
+    <router-link :to="`/admin/update-trek/${trek.id}`">
+      <button>EDIT</button>
+    </router-link>
 
     <button @click="deleteTreks(trek.id)">Delete</button>
 

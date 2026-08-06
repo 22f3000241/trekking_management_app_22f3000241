@@ -337,31 +337,62 @@ def delete_staff(staff_id):
     return jsonify({"message":" Staff deleted successfully"}),200
 
 
+@admin_bp.route("/api/admin/treks/<int:trek_id>", methods=["GET"])
+def get_trek(trek_id):
 
-@admin_bp.route("/api/admin/dashboard", methods=["GET"])
-def admin_dashboard():
     user_id = session.get("user_id")
- 
+
     if user_id is None:
-        return jsonify({"message": "Please login"}),401
-    
+        return jsonify({"message": "Please login"}), 401
+
     user = User.query.get(user_id)
 
     if user is None:
         session.clear()
-        return jsonify({"message": "User not found"}),404
-    
+        return jsonify({"message": "User not found"}), 404
+
     if user.role != "admin":
-        return jsonify({"message": "Access denied"}),403
+        return jsonify({"message": "Access denied"}), 403
+
+    trek = Trek.query.get(trek_id)
+
+    if trek is None:
+        return jsonify({"message": "Trek not found"}), 404
+
+    return jsonify({
+        "id": trek.id,
+        "name": trek.name,
+        "location": trek.location,
+        "difficulty": trek.difficulty,
+        "duration_days": trek.duration_days,
+        "total_slots": trek.total_slots,
+        "available_slots": trek.available_slots,
+        "status": trek.status,
+        "start_date": str(trek.start_date),
+        "end_date": str(trek.end_date),
+        "assigned_staff_id": trek.assigned_staff_id
+    }), 200
+
+
+
+@admin_bp.route("/api/admin/dashboard", methods=["GET"])
+def admin_dashboard():
+    user_id = session.get("user_id")
+    if user_id is None:
+        return jsonify({"message":"Please login"}),401
+
+    user = User.query.get(user_id)
+    if user is None:
+        session.clear()
+        return jsonify({"message":"User not found"}),404
+
+    if user.role != "admin":
+        return jsonify({"message":"Access denied"}),403
 
     total_treks = Trek.query.count()
-
     total_staff = User.query.filter_by(role="staff").count()
+    total_users = User.query.filter_by(role="trekker").count()
+    total_bookings = Booking.query.count()
 
-    total_trekkers = User.query.filter_by(role="trekker").count()
-
-    booking_count = Booking.query.count()
-
-    return jsonify({"total_staff":total_staff, "total_trekkers":total_trekkers, "total_bookings":booking_count,"total_treks":total_treks}),200
-
-
+    return jsonify({"total_treks": total_treks,"total_staff": total_staff,"total_users":total_users,"total_bookings":total_bookings
+    }),200

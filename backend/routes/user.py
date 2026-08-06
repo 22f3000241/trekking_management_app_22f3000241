@@ -37,6 +37,9 @@ def create_booking():
 
     data = request.get_json() or {}
 
+    trek_id = data.get("trek_id")
+
+
     if not trek_id:
         return jsonify({"message": "trek_id is required"}),400
     
@@ -51,7 +54,7 @@ def create_booking():
     
     existing = Booking.query.filter_by(user_id=user_id,trek_id=trek_id).first()
 
-    if trek.status != "AVAILABLE":
+    if trek.status != "OPEN":
         return jsonify({"message": "Trek is not available"}), 400
 
     if trek.available_slots<=0:
@@ -67,6 +70,7 @@ def create_booking():
         db.session.add(book)
         trek.available_slots-=1
         db.session.commit()
+        return jsonify({"message": "Booking created successfully","booking_id": book.id}), 201
 
     except Exception:
         db.session.rollback()
@@ -135,6 +139,6 @@ def cancel_booking(booking_id):
     db.session.delete(booking)
     db.session.commit()
 
-    return jsonify({"Booking cancelled Sucessfully"}),200
+    return jsonify({"message": "Booking cancelled successfully"}), 200
   
 
