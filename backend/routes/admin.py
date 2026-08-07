@@ -396,3 +396,38 @@ def admin_dashboard():
 
     return jsonify({"total_treks": total_treks,"total_staff": total_staff,"total_users":total_users,"total_bookings":total_bookings
     }),200
+
+
+@admin_bp.route("/api/admin/staff/<int:staff_id>", methods=["GET"])
+def get_staff_by_id(staff_id):
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}),401
+
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}),404
+
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}),403
+
+    staff = User.query.filter_by(id=staff_id, role="staff").first()
+
+    if staff is None:
+        return jsonify({"message": "Staff not found"}),404
+
+    return jsonify({
+        "id": staff.id,
+        "name": staff.name,
+        "email": staff.email,
+        "contact_number": staff.contact_number,
+        "experience_years": staff.experience_years,
+        "specialization": staff.specialization,
+        "is_active": staff.is_active,
+        "is_blacklisted": staff.is_blacklisted
+    }),200
+

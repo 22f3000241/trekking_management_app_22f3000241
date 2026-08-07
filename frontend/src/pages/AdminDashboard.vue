@@ -57,7 +57,9 @@ onMounted(() => {
     <br /><br />
     <button>Manage Users</button>
     <br /><br />
-    <button>Assign Staff</button>
+    <router-link to="/admin/staff">
+      <button>Manage Staff</button>
+    </router-link>
     <br /><br />
     <button>Add Trek</button>
     <br /><br />
