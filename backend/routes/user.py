@@ -5,6 +5,9 @@ from models import User,Trek,Booking
 from datetime import datetime
 from extensions import db
 from werkzeug.security import check_password_hash,generate_password_hash
+
+from celery.result import AsyncResult
+from celery_app import celery
 user_bp = Blueprint("user",__name__)
 
 @user_bp.route("/api/treks",methods=["GET"])
@@ -142,3 +145,58 @@ def cancel_booking(booking_id):
     return jsonify({"message": "Booking cancelled successfully"}), 200
   
 
+@user_bp.route("/api/bookings/export", methods=["POST"])
+def export_bookings():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}), 401
+
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}), 404
+
+    if user.role != "trekker":
+        return jsonify({"message": "Access denied"}), 403
+
+    task = celery.send_task("tasks.export_booking_history", args=[user_id])
+
+    return jsonify({"message": "Export started", "task_id": task.id}), 202
+
+
+@user_bp.route("/api/bookings/export/<task_id>", methods=["GET"])
+def export_status(task_id):
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}), 401
+
+    result = AsyncResult(task_id, app=celery)
+
+    if not result.ready():
+        return jsonify({"status": "processing"}), 200
+
+    if result.failed():
+        return jsonify({"status": "failed"}), 500
+
+    return jsonify({"status": "completed", "filename": result.get()}), 200
+
+
+@user_bp.route("/api/profile", methods=["GET"])
+def view_profile():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}), 401
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}), 404
+
+    if user.role != "trekker":
+        return jsonify({"message": "Access denied"}), 403
+
+    return jsonify({"id": user.id, "name": user.name, "email": user.email, "contact_number": user.contact_number}), 200

@@ -1,0 +1,16 @@
+from tasks import export_booking_histo
+result = export_booking_history.delay(8)
+print(result.id)
+
+from tasks import generate_monthly_report
+
+report_data = {
+    "total_treks": 5,
+    "total_users": 10,
+    "total_bookings": 15,
+    "popular_trek": "Munnar Trek"
+}
+
+result = generate_monthly_report.delay(report_data)
+
+print(result.get(timeout=20))

@@ -55,13 +55,13 @@ onMounted(() => {
       <button>Manage Treks</button>
     </router-link>
     <br /><br />
-    <button>Manage Users</button>
+    <router-link to="/admin/users">
+      <button>Manage Users</button>
+    </router-link>
     <br /><br />
     <router-link to="/admin/staff">
       <button>Manage Staff</button>
     </router-link>
-    <br /><br />
-    <button>Add Trek</button>
     <br /><br />
     <button @click="logout">Logout</button>
   </div>

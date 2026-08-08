@@ -6,6 +6,7 @@ from datetime import datetime
 from extensions import db
 from werkzeug.security import check_password_hash,generate_password_hash
 
+
 admin_bp = Blueprint("admin",__name__)
 
 
@@ -431,3 +432,58 @@ def get_staff_by_id(staff_id):
         "is_blacklisted": staff.is_blacklisted
     }),200
 
+@admin_bp.route("/api/admin/update-user/<int:user_id>", methods=["PUT"])
+def update_user(user_id):
+    admin_id = session.get("user_id")
+
+    if admin_id is None:
+        return jsonify({"message": "Please login"}), 401
+
+    admin = User.query.get(admin_id)
+
+    if admin is None:
+        session.clear()
+        return jsonify({"message": "User not found"}), 404
+
+    if admin.role != "admin":
+        return jsonify({"message": "Access denied"}), 403
+
+    user = User.query.filter_by(id=user_id, role="trekker").first()
+
+    if user is None:
+        return jsonify({"message": "User not found"}), 404
+
+    data = request.get_json() or {}
+
+    user.is_active = data.get("is_active", user.is_active)
+    user.is_blacklisted = data.get("is_blacklisted", user.is_blacklisted)
+
+    db.session.commit()
+
+    return jsonify({"message": "User updated successfully", "user_id": user.id}), 200
+
+
+@admin_bp.route("/api/admin/users", methods=["GET"])
+def get_users():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}), 401
+
+    user = User.query.get(user_id)
+
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}), 404
+
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}), 403
+
+    users = User.query.filter_by(role="trekker").all()
+
+    user_list = []
+
+    for user in users:
+        user_list.append({"id": user.id, "name": user.name, "email": user.email, "contact_number": user.contact_number, "is_active": user.is_active, "is_blacklisted": user.is_blacklisted})
+
+    return jsonify(user_list), 200

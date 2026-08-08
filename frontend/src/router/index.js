@@ -15,7 +15,8 @@ import UpdateStaffTrek from "../pages/UpdateStaffTrek.vue";
 import ManageStaff from "../pages/ManageStaff.vue";
 import CreateStaff from "../pages/CreateStaff.vue";
 import UpdateStaff from "../pages/UpdateStaff.vue";
-
+import ManageUsers from "../pages/ManageUsers.vue";
+import Profile from "../pages/Profile.vue";
 const router = createRouter({
   history: createWebHistory(),
 
@@ -79,6 +80,15 @@ const router = createRouter({
     {
       path: "/admin/update-staff/:id",
       component: UpdateStaff,
+    },
+
+    {
+      path: "/admin/users",
+      component: ManageUsers,
+    },
+    {
+      path: "/trekker/profile",
+      component: Profile,
     },
   ],
 });

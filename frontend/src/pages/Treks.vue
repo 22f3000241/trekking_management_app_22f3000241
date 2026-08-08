@@ -27,6 +27,8 @@ onMounted(async () => {
 
     <p>Difficulty: {{ trek.difficulty }}</p>
 
+    <p>Duration: {{ trek.duration_days }} days</p>
+
     <hr />
   </div>
 </template>

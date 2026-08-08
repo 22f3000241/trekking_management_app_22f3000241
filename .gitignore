@@ -19,3 +19,4 @@ frontend/dist/
 
 #.\venv\Scripts\Activate.ps1
 # npm run dev 
+#celery -A celery_app worker --pool=solo --loglevel=info
