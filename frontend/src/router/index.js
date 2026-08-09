@@ -17,6 +17,7 @@ import CreateStaff from "../pages/CreateStaff.vue";
 import UpdateStaff from "../pages/UpdateStaff.vue";
 import ManageUsers from "../pages/ManageUsers.vue";
 import Profile from "../pages/Profile.vue";
+import EditUser from "../pages/EditUser.vue";
 const router = createRouter({
   history: createWebHistory(),
 
@@ -89,6 +90,10 @@ const router = createRouter({
     {
       path: "/trekker/profile",
       component: Profile,
+    },
+    {
+      path: "/admin/users/edit/:id",
+      component: EditUser,
     },
   ],
 });

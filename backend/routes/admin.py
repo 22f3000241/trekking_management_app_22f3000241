@@ -58,7 +58,7 @@ def create_trek():
         start_date=start_date,
         end_date=end_date,
         assigned_staff_id=assigned_staff_id,
-        status="AVAILABLE"
+        status="OPEN"
 
     )
     db.session.add(new_trek)
@@ -432,35 +432,7 @@ def get_staff_by_id(staff_id):
         "is_blacklisted": staff.is_blacklisted
     }),200
 
-@admin_bp.route("/api/admin/update-user/<int:user_id>", methods=["PUT"])
-def update_user(user_id):
-    admin_id = session.get("user_id")
 
-    if admin_id is None:
-        return jsonify({"message": "Please login"}), 401
-
-    admin = User.query.get(admin_id)
-
-    if admin is None:
-        session.clear()
-        return jsonify({"message": "User not found"}), 404
-
-    if admin.role != "admin":
-        return jsonify({"message": "Access denied"}), 403
-
-    user = User.query.filter_by(id=user_id, role="trekker").first()
-
-    if user is None:
-        return jsonify({"message": "User not found"}), 404
-
-    data = request.get_json() or {}
-
-    user.is_active = data.get("is_active", user.is_active)
-    user.is_blacklisted = data.get("is_blacklisted", user.is_blacklisted)
-
-    db.session.commit()
-
-    return jsonify({"message": "User updated successfully", "user_id": user.id}), 200
 
 
 @admin_bp.route("/api/admin/users", methods=["GET"])
@@ -487,3 +459,84 @@ def get_users():
         user_list.append({"id": user.id, "name": user.name, "email": user.email, "contact_number": user.contact_number, "is_active": user.is_active, "is_blacklisted": user.is_blacklisted})
 
     return jsonify(user_list), 200
+
+
+
+@admin_bp.route("/api/admin/update-user/<int:user_id>", methods=["PUT"])
+def update_user(user_id):
+
+    user = User.query.get(user_id)
+
+    if user is None:
+        return jsonify({"message": "User not found"}), 404
+
+    data = request.get_json() or {}
+
+    if "name" in data:
+        user.name = data["name"]
+
+    if "email" in data:
+        user.email = data["email"]
+
+    if "contact_number" in data:
+        user.contact_number = data["contact_number"]
+
+    if "role" in data:
+        user.role = data["role"]
+
+    if "is_active" in data:
+        user.is_active = data["is_active"]
+
+    if "is_blacklisted" in data:
+        user.is_blacklisted = data["is_blacklisted"]
+
+    try:
+        db.session.commit()
+
+        return jsonify({
+            "message": "User updated successfully"
+        }), 200
+
+    except Exception as e:
+        db.session.rollback()
+
+        return jsonify({
+            "message": "Failed to update user"
+        }), 500
+
+
+
+@admin_bp.route("/api/admin/users/<int:user_id>", methods=["GET"])
+def get_user_by_id(user_id):
+
+    admin_id = session.get("user_id")
+
+    if admin_id is None:
+        return jsonify({"message": "Please login"}), 401
+
+    admin = User.query.get(admin_id)
+
+    if admin is None:
+        session.clear()
+        return jsonify({"message": "User not found"}), 404
+
+    if admin.role != "admin":
+        return jsonify({"message": "Access denied"}), 403
+
+    user = User.query.filter_by(
+        id=user_id,
+        role="trekker"
+    ).first()
+
+    if user is None:
+        return jsonify({"message": "User not found"}), 404
+
+    return jsonify({
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "contact_number": user.contact_number,
+        "role": user.role,
+        "is_active": user.is_active,
+        "is_blacklisted": user.is_blacklisted
+    }), 200

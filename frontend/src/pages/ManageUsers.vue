@@ -16,16 +16,17 @@ async function loadUsers() {
   }
 }
 
-onMounted(() => {
-  loadUsers();
-});
-
 async function updateUser(userId, isActive, isBlacklisted) {
   try {
     const response = await axios.put(
       `http://localhost:5000/api/admin/update-user/${userId}`,
-      { is_active: isActive, is_blacklisted: isBlacklisted },
-      { withCredentials: true },
+      {
+        is_active: isActive,
+        is_blacklisted: isBlacklisted,
+      },
+      {
+        withCredentials: true,
+      },
     );
 
     alert(response.data.message);
@@ -33,8 +34,14 @@ async function updateUser(userId, isActive, isBlacklisted) {
     await loadUsers();
   } catch (error) {
     console.log(error);
+
+    alert(error.response?.data?.message || "Failed to update user");
   }
 }
+
+onMounted(() => {
+  loadUsers();
+});
 </script>
 
 <template>
@@ -44,8 +51,22 @@ async function updateUser(userId, isActive, isBlacklisted) {
 
   <div v-for="user in users" :key="user.id">
     <h2>{{ user.name }}</h2>
+
     <p>Email: {{ user.email }}</p>
+
     <p>Contact: {{ user.contact_number }}</p>
+
+    <p>Role: {{ user.role }}</p>
+
+    <p>
+      Status:
+      {{ user.is_active ? "Active" : "Deactivated" }}
+    </p>
+
+    <p>
+      Blacklist:
+      {{ user.is_blacklisted ? "Blacklisted" : "Not Blacklisted" }}
+    </p>
 
     <button @click="updateUser(user.id, !user.is_active, user.is_blacklisted)">
       {{ user.is_active ? "Deactivate" : "Activate" }}
@@ -55,7 +76,8 @@ async function updateUser(userId, isActive, isBlacklisted) {
       {{ user.is_blacklisted ? "Unblacklist" : "Blacklist" }}
     </button>
 
-    <button>Edit</button>
+    <button @click="$router.push(`/admin/users/edit/${user.id}`)">Edit</button>
+
     <hr />
   </div>
 </template>

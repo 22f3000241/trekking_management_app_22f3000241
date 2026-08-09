@@ -9,18 +9,23 @@ if BASE_DIR not in sys.path:
 from celery_app import celery
 from flask import Flask
 from extensions import db
+from email_service import send_email
 
 
 def create_task_app():
     app = Flask(__name__)
+
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///management_app.sqlite3"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
     db.init_app(app)
+
     return app
 
 
 @celery.task
 def generate_monthly_report():
+
     if BASE_DIR not in sys.path:
         sys.path.insert(0, BASE_DIR)
 
@@ -29,6 +34,7 @@ def generate_monthly_report():
     app = create_task_app()
 
     with app.app_context():
+
         total_treks = Trek.query.count()
         total_users = User.query.filter_by(role="trekker").count()
         total_bookings = Booking.query.count()
@@ -52,7 +58,8 @@ def generate_monthly_report():
         filename = "monthly_activity_report.html"
         filepath = os.path.join(report_folder, filename)
 
-        with open(filepath, "w") as file:
+        # Create HTML report
+        with open(filepath, "w", encoding="utf-8") as file:
             file.write(f"""
 <html>
 <head>
@@ -79,8 +86,15 @@ def generate_monthly_report():
 </html>
 """)
 
-        return filename
+        # Find Admin
+        admin = User.query.filter_by(role="admin").first()
 
+        # Send report to Admin
+        if admin:
+            with open(filepath, "r", encoding="utf-8") as file:
+                report_html = file.read()
+            send_email(admin.email,"Monthly Trekking Activity Report",report_html,html=True)
+        return filename
 
 
 @celery.task
@@ -122,3 +136,84 @@ def export_booking_history(user_id):
                 )
 
         return filename
+
+
+
+@celery.task
+def send_daily_trek_reminders():
+
+    import sys
+    import os
+    from datetime import date, timedelta
+
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+    if BASE_DIR not in sys.path:
+        sys.path.insert(0, BASE_DIR)
+
+    from models import Booking
+
+    app = create_task_app()
+
+    with app.app_context():
+
+        tomorrow = date.today() + timedelta(days=1)
+
+        bookings = Booking.query.all()
+
+        reminders_sent = 0
+
+        for booking in bookings:
+
+            trek = booking.trek
+            user = booking.user
+
+            if trek is None or user is None:
+                continue
+
+            # Send reminder for treks starting tomorrow
+            if trek.start_date == tomorrow and booking.status == "Booked":
+
+                subject = f"Upcoming Trek Reminder - {trek.name}"
+
+                body = f"""
+<html>
+<body>
+
+<h1>Upcoming Trek Reminder</h1>
+
+<p>Hello {user.name},</p>
+
+<p>This is a reminder about your upcoming trek.</p>
+
+<h2>{trek.name}</h2>
+
+<p><strong>Location:</strong> {trek.location}</p>
+
+<p><strong>Difficulty:</strong> {trek.difficulty}</p>
+
+<p><strong>Duration:</strong> {trek.duration_days} days</p>
+
+<p><strong>Start Date:</strong> {trek.start_date}</p>
+
+<p><strong>End Date:</strong> {trek.end_date}</p>
+
+<p>Please make sure you are prepared for the trek and arrive on time.</p>
+
+<p>Thank you,<br>
+Trekking Management Team</p>
+
+</body>
+</html>
+"""
+
+                send_email(
+                    user.email,
+                    subject,
+                    body,
+                    html=True
+                )
+
+                reminders_sent += 1
+
+        return f"{reminders_sent} reminder(s) sent"
