@@ -80,3 +80,45 @@ def generate_monthly_report():
 """)
 
         return filename
+
+
+
+@celery.task
+def export_booking_history(user_id):
+
+    import sys
+    import os
+
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+    if BASE_DIR not in sys.path:
+        sys.path.insert(0, BASE_DIR)
+
+    from models import Booking
+
+    app = create_task_app()
+
+    with app.app_context():
+
+        bookings = Booking.query.filter_by(user_id=user_id).all()
+
+        export_folder = os.path.join(BASE_DIR, "exports")
+        os.makedirs(export_folder, exist_ok=True)
+
+        filename = f"booking_history_{user_id}.csv"
+        filepath = os.path.join(export_folder, filename)
+
+        with open(filepath, "w", newline="", encoding="utf-8") as file:
+
+            file.write("Booking ID,Trek,Location,Booking Date,Status\n")
+
+            for booking in bookings:
+                file.write(
+                    f"{booking.id},"
+                    f"{booking.trek.name},"
+                    f"{booking.trek.location},"
+                    f"{booking.booking_date.strftime('%Y-%m-%d')},"
+                    f"{booking.status}\n"
+                )
+
+        return filename

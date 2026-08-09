@@ -1,7 +1,7 @@
 #Assigned Treks,Update Slots,Participant List
 from flask import Blueprint,jsonify,request,session
 from models import User,Trek,Booking
-from extensions import db
+from extensions import db, redis_client
 from werkzeug.security import check_password_hash,generate_password_hash
 staff_bp = Blueprint("staff", __name__)
 
@@ -122,6 +122,7 @@ def update_treks(trek_id):
     trek.status = status
 
     db.session.commit()
+    redis_client.delete("available_treks")
 
     return jsonify({"message": "Trek updated successfully","trek_id": trek.id}),200
 

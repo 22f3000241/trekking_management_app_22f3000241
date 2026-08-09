@@ -1,13 +1,14 @@
 #Available Treks,Book Trek,Booking History,Profile
 
-from flask import Blueprint,jsonify,request,session
+from flask import Blueprint,jsonify,request,session, send_from_directory
 from models import User,Trek,Booking
 from datetime import datetime
-from extensions import db
+from extensions import db,redis_client
 from werkzeug.security import check_password_hash,generate_password_hash
-
+import json
 from celery.result import AsyncResult
 from celery_app import celery
+import os
 user_bp = Blueprint("user",__name__)
 
 @user_bp.route("/api/treks",methods=["GET"])
@@ -19,6 +20,7 @@ def view_available_treks():
 
     for trek in treks:
         results.append({"id": trek.id,"name": trek.name, "location": trek.location,"difficulty": trek.difficulty,"duration_days": trek.duration_days,"available_slots": trek.available_slots, "start_date": str(trek.start_date),"end_date": str(trek.end_date)})
+    redis_client.set("available_treks",json.dumps(results),ex=300)
     return jsonify(results),200
 
 
@@ -73,6 +75,7 @@ def create_booking():
         db.session.add(book)
         trek.available_slots-=1
         db.session.commit()
+        redis_client.delete("available_treks")
         return jsonify({"message": "Booking created successfully","booking_id": book.id}), 201
 
     except Exception:
@@ -141,6 +144,7 @@ def cancel_booking(booking_id):
     booking.trek.available_slots +=1
     db.session.delete(booking)
     db.session.commit()
+    redis_client.delete("available_treks")
 
     return jsonify({"message": "Booking cancelled successfully"}), 200
   
@@ -172,15 +176,12 @@ def export_status(task_id):
 
     if user_id is None:
         return jsonify({"message": "Please login"}), 401
-
     result = AsyncResult(task_id, app=celery)
-
     if not result.ready():
         return jsonify({"status": "processing"}), 200
 
     if result.failed():
         return jsonify({"status": "failed"}), 500
-
     return jsonify({"status": "completed", "filename": result.get()}), 200
 
 
@@ -200,3 +201,13 @@ def view_profile():
         return jsonify({"message": "Access denied"}), 403
 
     return jsonify({"id": user.id, "name": user.name, "email": user.email, "contact_number": user.contact_number}), 200
+
+
+
+@user_bp.route("/exports/<filename>", methods=["GET"])
+def download_export(filename):
+
+    export_folder = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "exports")
+    return send_from_directory(export_folder, filename, as_attachment=True)
