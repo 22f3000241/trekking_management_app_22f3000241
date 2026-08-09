@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "axios";
+import "../assets/instructor-page.css";
 
 const treks = ref([]);
 const participants = ref([]);
@@ -34,20 +35,23 @@ onMounted(() => {
 });
 </script>
 <template>
-  <h1>Assigned Treks</h1>
-
-  <hr />
-  <div v-for="trek in treks" :key="trek.id">
-    <h2>{{ trek.name }}</h2>
-    <p>Location: {{ trek.location }}</p>
-    <p>Status: {{ trek.status }}</p>
-    <p>Available Slots: {{ trek.available_slots }}</p>
-    <router-link :to="`/staff/participants/${trek.id}`">
-      <button>Participants</button>
-    </router-link>
-    <router-link :to="`/staff/update-trek/${trek.id}`">
-      <button>Update</button>
-    </router-link>
+  <div class="instructor-page">
+    <h1>Assigned Treks</h1>
     <hr />
+    <div v-for="trek in treks" :key="trek.id" class="trek-card">
+      <h2>{{ trek.name }}</h2>
+      <p>Location: {{ trek.location }}</p>
+      <p>Status: {{ trek.status }}</p>
+      <p>Available Slots: {{ trek.available_slots }}</p>
+      <div class="actions">
+        <router-link :to="`/staff/participants/${trek.id}`">
+          <button class="btn">Participants</button>
+        </router-link>
+
+        <router-link :to="`/staff/update-trek/${trek.id}`">
+          <button class="btn">Update</button>
+        </router-link>
+      </div>
+    </div>
   </div>
 </template>

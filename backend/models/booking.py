@@ -11,6 +11,5 @@ class Booking(db.Model):
     trek_id=db.Column(db.Integer,db.ForeignKey("treks.id"),nullable=True)#False
     booking_date=db.Column(db.DateTime,default=datetime.utcnow)
     status=db.Column(db.String(20),nullable=False,default="Booked")
-    payment_status = db.Column(db.String(20),nullable=True)
     user = db.relationship("User",back_populates="bookings")
     trek = db.relationship("Trek",back_populates="bookings")

@@ -45,15 +45,25 @@ async function updateProfile() {
 </script>
 
 <template>
-  <h1>My Profile</h1>
-  <label>Name</label><br />
-  <input v-model="name" />
-  <br /><br />
-  <label>Email</label><br />
-  <input v-model="email" />
-  <br /><br />
-  <label>Role</label><br />
-  <input v-model="role" disabled />
-  <br /><br />
-  <button @click="updateProfile">Update Profile</button>
+  <div class="profile-card">
+    <h1>My Profile</h1>
+
+    <div class="field">
+      <label>Name</label>
+      <input v-model="name" />
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input v-model="email" />
+    </div>
+
+    <div class="field">
+      <label>Role</label>
+      <input v-model="role" disabled />
+    </div>
+
+    <button class="btn-tma-primary" @click="updateProfile">
+      Update Profile
+    </button>
+  </div>
 </template>

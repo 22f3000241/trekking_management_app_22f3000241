@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "axios";
-
+import "../assets/button.css";
 const staffs = ref([]);
 
 async function loadStaff() {
@@ -42,15 +42,27 @@ onMounted(() => {
 
 <template>
   <h1>Manage Staff</h1>
-
   <router-link to="/admin/create-staff">
-    <button>Create Staff</button>
+    <button class="create-button">
+      <span>
+        <svg
+          height="24"
+          width="24"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M0 0h24v24H0z" fill="none"></path>
+          <path
+            d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z"
+            fill="currentColor"
+          ></path>
+        </svg>
+        Create Staff
+      </span>
+    </button>
   </router-link>
 
-  <hr />
-
-  <hr />
-
+  <br />
   <div v-for="staff in staffs" :key="staff.id">
     <h2>{{ staff.name }}</h2>
     <p>Email: {{ staff.email }}</p>

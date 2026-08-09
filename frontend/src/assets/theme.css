@@ -1,0 +1,405 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --pine: #24463b;
+  --pine-dark: #17302a;
+  --moss: #4c7a5e;
+  --amber: #d98e32;
+  --amber-soft: #f3d9b1;
+  --paper: #f6f3ec;
+  --paper-raised: #ffffff;
+  --bark: #2b2620;
+  --stone: #8c8578;
+  --stone-light: #e4dfd3;
+  --danger: #b5493a;
+  --ok: #3e7c59;
+
+  --radius: 10px;
+  --shadow-card:
+    0 1px 2px rgba(43, 38, 32, 0.06), 0 4px 14px rgba(43, 38, 32, 0.06);
+}
+
+body {
+  background: var(--paper);
+  color: var(--bark);
+  font-family:
+    "Inter",
+    -apple-system,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.display-font {
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--pine-dark);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- App shell ---------- */
+.tma-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.tma-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: var(--pine-dark);
+  color: #e9e4d8;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+}
+
+.tma-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.25rem 1.25rem;
+  border-bottom: 1px solid rgba(233, 228, 216, 0.12);
+  margin-bottom: 0.75rem;
+}
+
+.tma-brand .mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pine-dark);
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+}
+
+.tma-brand .name {
+  font-family: "Fraunces", serif;
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+.tma-brand .role-tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber-soft);
+}
+
+.tma-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.75rem;
+  flex: 1;
+}
+
+.tma-nav li {
+  margin-bottom: 2px;
+}
+
+.tma-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  color: #c9c2b2;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.tma-nav a:hover {
+  background: rgba(233, 228, 216, 0.07);
+  color: #fff;
+}
+
+.tma-nav a.active {
+  background: rgba(217, 142, 50, 0.14);
+  color: #fff;
+  border-left: 3px dashed var(--amber);
+}
+
+.tma-nav .icon {
+  width: 18px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.tma-sidebar .logout {
+  padding: 0.75rem 1.25rem 0;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(233, 228, 216, 0.12);
+}
+
+/* ---------- Topbar ---------- */
+.tma-topbar {
+  background: var(--paper-raised);
+  border-bottom: 1px solid var(--stone-light);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tma-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--amber-soft);
+  color: var(--pine-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.tma-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tma-content {
+  padding: 1.75rem;
+}
+
+/* ---------- Cards / stats ---------- */
+.tma-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--stone-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--stone-light);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card .stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: var(--amber-soft);
+  color: var(--pine-dark);
+}
+
+.stat-card .stat-value {
+  font-family: "Fraunces", serif;
+  font-size: 1.65rem;
+  color: var(--pine-dark);
+  line-height: 1;
+}
+
+.stat-card .stat-label {
+  font-size: 0.78rem;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Badges (trail-marker style) ---------- */
+.tma-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.badge-open,
+.badge-active,
+.badge-booked {
+  background: #e1efe5;
+  color: var(--ok);
+}
+.badge-closed,
+.badge-cancelled,
+.badge-blacklisted {
+  background: #f5e1dd;
+  color: var(--danger);
+}
+.badge-pending {
+  background: #fbefdd;
+  color: var(--amber);
+}
+.badge-completed {
+  background: #e4e1f2;
+  color: #5a4b9e;
+}
+
+/* ---------- Buttons ---------- */
+.btn-tma-primary {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+}
+.btn-tma-primary:hover {
+  background: var(--pine-dark);
+  border-color: var(--pine-dark);
+  color: #fff;
+}
+
+.btn-tma-amber {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+.btn-tma-amber:hover {
+  background: #c27c24;
+  border-color: #c27c24;
+  color: #fff;
+}
+
+/* ---------- Trek cards (browse view) ---------- */
+.trek-card {
+  border: 1px solid var(--stone-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-card);
+}
+.trek-card .trek-thumb {
+  height: 140px;
+  background: linear-gradient(135deg, var(--moss), var(--pine));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 2rem;
+}
+.trek-card .trek-body {
+  padding: 1rem;
+}
+
+/* ---------- Auth screens ---------- */
+.tma-auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  background: var(--paper);
+}
+.tma-auth-side {
+  flex: 1.1;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(217, 142, 50, 0.18),
+      transparent 40%
+    ),
+    linear-gradient(160deg, var(--pine-dark), var(--pine));
+  color: #efeadd;
+  display: none;
+}
+@media (min-width: 900px) {
+  .tma-auth-side {
+    display: flex;
+  }
+}
+.tma-auth-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.tma-auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 0.2rem rgba(76, 122, 94, 0.18);
+}
+
+/* Dashed "trail" divider — signature element reused for step/progress rows */
+.trail-divider {
+  border: none;
+  border-top: 2px dashed var(--stone-light);
+  margin: 1.25rem 0;
+}
+.profile-card {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: var(--paper-raised);
+  border: 1px solid var(--stone-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 1.89rem;
+}
+
+.profile-card h1 {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.field {
+  margin-bottom: 2rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--stone);
+  margin-bottom: 0.35rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--stone-light);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--bark);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 0.2rem rgba(76, 122, 94, 0.18);
+}
+
+.field input:disabled {
+  background: var(--paper);
+  color: var(--stone);
+  cursor: not-allowed;
+}
+
+.profile-card button {
+  width: 100%;
+  padding: 0.65rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 200;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}

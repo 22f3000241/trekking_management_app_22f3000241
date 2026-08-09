@@ -47,8 +47,6 @@ onMounted(() => {
 <template>
   <h1>Manage Users</h1>
 
-  <hr />
-
   <div v-for="user in users" :key="user.id">
     <h2>{{ user.name }}</h2>
 

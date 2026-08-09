@@ -108,8 +108,7 @@ def view_bookings():
     result=[]
 
     for booking in booked:
-        result.append({"booking_id":booking.id,"trek_name":booking.trek.name, "location": booking.trek.location,"booking_date": booking.booking_date.strftime("%Y-%m-%d"), "status":booking.status})
-
+        result.append({"booking_id":booking.id,"trek_name":booking.trek.name, "location": booking.trek.location,"booking_date": booking.booking_date.strftime("%d %b %Y, %I:%M %p"), "status":booking.status})
 
     return jsonify(result),200
 

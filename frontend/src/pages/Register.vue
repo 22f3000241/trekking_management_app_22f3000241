@@ -35,15 +35,54 @@ async function register() {
 </script>
 
 <template>
-  <h1>Register</h1>
-  <label>Name</label><br />
-  <input v-model="name" />
-  <br /><br />
-  <label>Email</label><br />
-  <input type="email" v-model="email" />
-  <br /><br />
-  <label>Password</label><br />
-  <input type="password" v-model="password" />
-  <br /><br />
-  <button @click="register">Register</button>
+  <div class="content">
+    <div class="form-side">
+      <h1>Create an account</h1>
+      <br />
+      <p class="subtitle">Enter your details to create your account</p>
+      <br />
+      <form @submit.prevent="register">
+        <label for="name">Name</label>
+        <input id="name" type="text" v-model="name" />
+        <label for="email">Email</label>
+        <input id="email" type="email" v-model="email" />
+        <label for="password">Password</label>
+        <input id="password" type="password" v-model="password" />
+        <button type="submit" class="sign-in-btn">Register</button>
+      </form>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+form label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #344767;
+  margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+  width: 100%;
+  padding: 15px 15px;
+  margin-bottom: 22px;
+  border: 1px solid #d2d6da;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #344767;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+form button {
+  width: 15%;
+  padding: 5px 5px;
+  font-size: 1.1rem;
+  font-weight: 90;
+}
+</style>

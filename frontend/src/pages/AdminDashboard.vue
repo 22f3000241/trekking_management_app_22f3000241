@@ -43,26 +43,50 @@ onMounted(() => {
 
 <template>
   <div class="dashboard-container">
-    <h1>Admin Dashboard</h1>
-    <hr />
-    <p>Total Treks: {{ totalTreks }}</p>
-    <p>Total Users: {{ totalUsers }}</p>
-    <p>Total Staff: {{ totalStaff }}</p>
-    <p>Total Bookings: {{ totalBookings }}</p>
-    <hr />
+    <div class="dashboard-header">
+      <h1>Admin Dashboard</h1>
+    </div>
+    <br />
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Treks</span>
+        <strong>{{ totalTreks }}</strong>
+        <medium>Available destinations</medium>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Total Users</span>
+        <strong>{{ totalUsers }}</strong>
+        <medium>Registered trekkers</medium>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Staff</span>
+        <strong>{{ totalStaff }}</strong>
+        <medium>Management staff</medium>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Total Bookings</span>
+        <strong>{{ totalBookings }}</strong>
+        <medium>Trek reservations</medium>
+      </div>
+    </div>
+    <div class="dashboard-divider"></div>
+    <br />
 
     <router-link to="/admin/treks">
-      <button>Manage Treks</button>
+      <button class="dashboard-button">Manage Treks</button>
     </router-link>
     <br /><br />
     <router-link to="/admin/users">
-      <button>Manage Users</button>
+      <button class="dashboard-button">Manage Users</button>
     </router-link>
     <br /><br />
     <router-link to="/admin/staff">
-      <button>Manage Staff</button>
+      <button class="dashboard-button">Manage Staff</button>
     </router-link>
     <br /><br />
-    <button @click="logout">Logout</button>
+    <button class="dashboard-button" @click="logout">Logout</button>
   </div>
 </template>

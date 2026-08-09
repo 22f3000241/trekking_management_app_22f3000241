@@ -1,0 +1,38 @@
+.trek-list,
+.booking-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.trek-card,
+.booking-card {
+  height: 100%;
+  width: 75%;
+  padding: 10px 10px;
+  cursor: pointer;
+}
+
+.search-bar,
+.export-btn {
+  grid-column: 1 / -1;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.export-btn {
+  justify-self: start;
+  width: auto;
+}
+
+@media (max-width: 700px) {
+  .trek-list,
+  .booking-list {
+    grid-template-columns: 1fr;
+  }
+}

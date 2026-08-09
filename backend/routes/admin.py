@@ -187,7 +187,6 @@ def delete_trek(trek_id):
     #authori
     if user.role != "admin":
         return jsonify({"message": "Access denied"}),403
-    
     # finding trek
     trek = Trek.query.get(trek_id)
     if trek is None:
@@ -513,7 +512,6 @@ def get_user_by_id(user_id):
 
     if admin_id is None:
         return jsonify({"message": "Please login"}), 401
-
     admin = User.query.get(admin_id)
 
     if admin is None:

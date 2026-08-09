@@ -77,9 +77,8 @@ def view_participants(trek_id):
             "booking_id": books.id,
             "trekker_name":books.user.name ,
             "email": books.user.email,
-            "booking_date": str(books.booking_date),
-            "status":books.status ,
-            "payment_status":books.payment_status
+            "booking_date": books.booking_date.strftime("%d %b %Y, %I:%M %p"),
+            "status":books.status
 
         })
     return jsonify(results),200

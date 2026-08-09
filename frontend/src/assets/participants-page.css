@@ -1,0 +1,9 @@
+.participants-page {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: var(--paper-raised);
+  border: 1px solid var(--stone-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 1.89rem;
+}

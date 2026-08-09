@@ -1,7 +1,10 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import axios from "axios";
-
+import "../assets/booking-history.css";
+import "../assets/search-bar.css";
+import "../assets/page-level.css";
+import "../assets/button.css";
 const treks = ref([]);
 const bookings = ref([]);
 const searchLocation = ref("");
@@ -121,54 +124,57 @@ async function checkExportStatus(taskId) {
 </script>
 
 <template>
-  <h1>Trekker Dashboard</h1>
   <router-link to="/trekker/profile">
-    <button>Profile</button>
+    <button class="create-button">Profile</button>
   </router-link>
-
   <hr />
-  <h1>Available Treks</h1>
-
-  <input v-model="searchLocation" placeholder="Search location" />
-
-  <select v-model="searchDifficulty">
-    <option value="">All Difficulties</option>
-    <option value="Easy">Easy</option>
-    <option value="Moderate">Moderate</option>
-    <option value="Hard">Hard</option>
-  </select>
-
-  <input type="number" v-model="searchDuration" placeholder="Duration" />
-
-  <hr />
-
-  <div v-for="trek in filteredTreks" :key="trek.id">
-    <h2>{{ trek.name }}</h2>
-    <p>Location: {{ trek.location }}</p>
-    <p>Difficulty: {{ trek.difficulty }}</p>
-    <p>Duration: {{ trek.duration_days }}</p>
-    <p>Available Slots: {{ trek.available_slots }}</p>
-
-    <button @click="bookTrek(trek.id)">Book Trek</button>
-
-    <hr />
+  <h2>Available Treks</h2>
+  <div class="trek-list">
+    <div class="search-bar">
+      <input v-model="searchLocation" placeholder="Search location" />
+      <select v-model="searchDifficulty">
+        <option value="">All Difficulties</option>
+        <option value="Easy">Easy</option>
+        <option value="Moderate">Moderate</option>
+        <option value="Hard">Hard</option>
+      </select>
+      <input type="number" v-model="searchDuration" placeholder="Duration" />
+    </div>
+    <div v-for="trek in filteredTreks" :key="trek.id" class="trek-card">
+      <div class="card-top">
+        <h2>{{ trek.name }}</h2>
+        <span class="difficulty">{{ trek.difficulty }}</span>
+      </div>
+      <p>Location: {{ trek.location }}</p>
+      <p>Duration: {{ trek.duration_days }} days</p>
+      <p>Available Slots: {{ trek.available_slots }}</p>
+      <button class="book-btn" @click="bookTrek(trek.id)">Book Trek</button>
+    </div>
   </div>
-
-  <h1>Booking History</h1>
-  <button @click="exportBookings">Export Booking History</button>
-
   <hr />
+  <br />
+  <h2>Booking History</h2>
+  <br />
 
-  <hr />
+  <div class="booking-list">
+    <button class="export-btn" @click="exportBookings">
+      Export Booking History
+    </button>
 
-  <div v-for="booking in bookings" :key="booking.booking_id">
-    <h2>{{ booking.trek_name }}</h2>
-    <p>Location: {{ booking.location }}</p>
-    <p>Booking Date: {{ booking.booking_date }}</p>
-    <p>Status: {{ booking.status }}</p>
-
-    <button @click="cancelBooking(booking.booking_id)">Cancel</button>
-
-    <hr />
+    <div
+      v-for="booking in bookings"
+      :key="booking.booking_id"
+      class="booking-card"
+    >
+      <div class="card-top">
+        <h2>{{ booking.trek_name }}</h2>
+        <span class="status">{{ booking.status }}</span>
+      </div>
+      <p>Location: {{ booking.location }}</p>
+      <p>Booking Date: {{ booking.booking_date }}</p>
+      <button class="cancel-btn" @click="cancelBooking(booking.booking_id)">
+        Cancel
+      </button>
+    </div>
   </div>
 </template>

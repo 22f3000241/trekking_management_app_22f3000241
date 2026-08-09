@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import axios from "axios";
 import { useRoute } from "vue-router";
+import "../assets/participants-page.css";
 
 const route = useRoute();
 const trekId = route.params.id;
@@ -28,14 +29,19 @@ onMounted(() => {
 </script>
 
 <template>
-  <h1>Participants</h1>
-  <hr />
-  <div v-for="participant in participants" :key="participant.booking_id">
-    <h2>{{ participant.trekker_name }}</h2>
-    <p>Email: {{ participant.email }}</p>
-    <p>Booking Date: {{ participant.booking_date }}</p>
-    <p>Status: {{ participant.status }}</p>
-    <p>Payment Status: {{ participant.payment_status }}</p>
+  <div class="participants-page">
+    <h1>Participants</h1>
     <hr />
+    <div
+      v-for="participant in participants"
+      :key="participant.booking_id"
+      class="participant-card"
+    >
+      <h2>{{ participant.trekker_name }}</h2>
+      <p>Email: {{ participant.email }}</p>
+      <p>Booking Date: {{ participant.booking_date }}</p>
+      <p>Status: {{ participant.status }}</p>
+      <hr />
+    </div>
   </div>
 </template>

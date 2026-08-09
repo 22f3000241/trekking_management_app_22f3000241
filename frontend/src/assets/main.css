@@ -1,9 +1,11 @@
-@import './base.css';
-
+@import "./base.css";
+@import "./theme.css";
 #app {
-  max-width: 1280px;
+  width: 100%;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 3rem;
+  box-sizing: border-box;
   font-weight: normal;
 }
 
@@ -17,19 +19,78 @@ a,
 
 @media (hover: hover) {
   a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+    background-color: hsla(159, 14%, 73%, 0.2);
   }
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+.dashboard-button {
+  position: relative;
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+  background: #609b60;
+  border: none;
+
+  padding: 10px 20px;
+
+  display: inline-block;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  min-width: 140px;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transform: skew(-21deg);
+
+  overflow: hidden;
+
+  color: #f1f0f0;
+
+  transition: color 0.3s ease;
+}
+
+.dashboard-button span {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  position: relative;
+  z-index: 2;
+
+  transform: skew(21deg);
+}
+
+.dashboard-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: 0;
+  right: 100%;
+
+  background: #7aa95a;
+
+  opacity: 0;
+
+  z-index: 1;
+
+  transition: all 0.5s ease;
+}
+
+.dashboard-button:hover {
+  color: #4d4b4b;
+}
+
+.dashboard-button:hover::before {
+  left: 0;
+  right: 0;
+  opacity: 1;
 }

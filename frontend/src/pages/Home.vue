@@ -1,6 +1,8 @@
 <script setup>
 import { useRouter } from "vue-router";
 
+import "../assets/home-buttons.css";
+
 const router = useRouter();
 
 function exploreTreks() {
@@ -14,15 +16,20 @@ function register() {
 
 <template>
   <div>
-    <h1>Trekking Management Application</h1>
-
     <p>Explore trekking adventures and book your next trek.</p>
 
-    <button @click="exploreTreks">Explore Treks</button>
+    <br />
 
-    <button @click="register">Register</button>
+    <button class="btn-marquee" @click="exploreTreks">
+      <span aria-hidden="true" class="marquee">Explore</span>
+      <span class="text">Explore</span>
+    </button>
+    <button class="btn-marquee" @click="register">
+      <span aria-hidden="true" class="marquee">Register</span>
+      <span class="text">Register</span>
+    </button>
 
-    <hr />
+    <br /><br />
 
     <h2>Discover Amazing Treks</h2>
 
