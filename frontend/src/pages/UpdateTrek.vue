@@ -3,6 +3,8 @@ import { ref, onMounted } from "vue";
 import axios from "axios";
 import { useRouter, useRoute } from "vue-router";
 
+import "../assets/update-trek.css";
+
 const router = useRouter();
 const route = useRoute();
 
@@ -81,43 +83,56 @@ async function updateTrek() {
 </script>
 
 <template>
-  <h1>Update Trek</h1>
+  <form>
+    <div class="update-trek">
+      <h1>Update Trek</h1>
+      <div class="label">
+        <label>Name</label><br />
+        <input v-model="name" />
+      </div>
 
-  <label>Name</label><br />
-  <input v-model="name" />
-  <br /><br />
+      <div class="label">
+        <label>Location</label><br />
+        <input v-model="location" />
+      </div>
 
-  <label>Location</label><br />
-  <input v-model="location" />
-  <br /><br />
+      <div class="label">
+        <label>Difficulty</label><br />
+        <select v-model="difficulty">
+          <option value="Easy">Easy</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
 
-  <label>Difficulty</label><br />
-  <select v-model="difficulty">
-    <option value="Easy">Easy</option>
-    <option value="Moderate">Moderate</option>
-    <option value="Hard">Hard</option>
-  </select>
-  <br /><br />
+      <div class="label">
+        <label>Duration</label><br />
+        <input type="number" v-model="durationDays" />
+      </div>
 
-  <label>Duration</label><br />
-  <input type="number" v-model="durationDays" />
-  <br /><br />
+      <div class="label">
+        <label>Total Slots</label><br />
+        <input type="number" v-model="totalSlots" />
+      </div>
 
-  <label>Total Slots</label><br />
-  <input type="number" v-model="totalSlots" />
-  <br /><br />
+      <div class="label">
+        <label>Start Date</label><br />
+        <input type="date" v-model="startDate" />
+      </div>
 
-  <label>Start Date</label><br />
-  <input type="date" v-model="startDate" />
-  <br /><br />
+      <div class="label">
+        <label>End Date</label><br />
+        <input type="date" v-model="endDate" />
+      </div>
 
-  <label>End Date</label><br />
-  <input type="date" v-model="endDate" />
-  <br /><br />
+      <div class="label">
+        <label>Assigned Staff</label><br />
+        <input type="number" v-model="assignedStaffId" />
+      </div>
 
-  <label>Assigned Staff</label><br />
-  <input type="number" v-model="assignedStaffId" />
-  <br /><br />
-
-  <button @click="updateTrek">Update Trek</button>
+      <div class="btn">
+        <button @click="updateTrek">Update Trek</button>
+      </div>
+    </div>
+  </form>
 </template>

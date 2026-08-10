@@ -1,5 +1,5 @@
 .booking-card {
-  background: #fff;
+  background: #dcd2d2;
   border: 1px solid #e9ecef;
   border-radius: 12px;
   padding: 18px 22px;
@@ -16,8 +16,8 @@
 .status {
   padding: 4px 12px;
   border-radius: 999px;
-  background: #eef0f4;
-  color: #67748e;
+  background: #ffffff;
+  color: #fdfdfe;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;

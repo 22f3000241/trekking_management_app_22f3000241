@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import axios from "axios";
 import { useRoute, useRouter } from "vue-router";
+import "../assets/staff-trek.css";
 const route = useRoute();
 const router = useRouter();
 
@@ -50,15 +51,22 @@ async function updateTrek() {
 </script>
 
 <template>
-  <h1>Update Trek</h1>
-  <label>Status</label><br />
-  <select v-model="status">
-    <option value="OPEN">OPEN</option>
-    <option value="CLOSED">CLOSED</option>
-  </select>
-  <br /><br />
-  <label>Available Slots</label><br />
-  <input type="number" v-model="availableSlots" />
-  <br /><br />
-  <button @click="updateTrek">Update</button>
+  <div class="update-trek">
+    <h1>Update Trek</h1>
+    <div class="status">
+      <label>Status</label><br />
+      <select v-model="status">
+        <option value="OPEN">OPEN</option>
+        <option value="CLOSED">CLOSED</option>
+      </select>
+      <br /><br />
+    </div>
+    <div class="slots">
+      <label>Available Slots</label><br />
+      <input type="number" v-model="availableSlots" />
+    </div>
+    <div class="btn">
+      <button @click="updateTrek">Update</button>
+    </div>
+  </div>
 </template>

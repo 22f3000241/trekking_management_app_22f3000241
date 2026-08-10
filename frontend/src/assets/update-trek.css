@@ -1,0 +1,74 @@
+.label {
+  width: 500px;
+  padding: 14px 22px;
+  margin: 0 auto 22px auto;
+  box-sizing: border-box;
+
+  background: linear-gradient(135deg, #71aa8e, #629e80);
+  border-radius: 14px;
+  box-shadow: 0 5px 14px rgba(55, 90, 70, 0.18);
+
+  color: white;
+}
+
+.label label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.label input,
+.label select {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 9px 11px;
+  border: none;
+  border-radius: 6px;
+
+  font-size: 16px;
+  background: #fff;
+  color: #222;
+  outline: none;
+}
+
+.label input:focus,
+.label select:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.btn {
+  width: 500px;
+  margin: 10px auto 40px;
+  text-align: center;
+}
+
+.btn button {
+  width: 220px;
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #4f8d70, #39745a);
+  color: white;
+
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+
+  box-shadow: 0 5px 12px rgba(55, 90, 70, 0.2);
+  transition: all 0.2s ease;
+}
+.btn button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(55, 90, 70, 0.28);
+}
+
+.btn button:active {
+  transform: translateY(0);
+}

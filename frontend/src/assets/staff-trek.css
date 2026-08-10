@@ -1,0 +1,57 @@
+.update-trek {
+  width: 500px;
+  margin: 40px auto;
+}
+
+.update-trek h1 {
+  margin-bottom: 25px;
+}
+
+.status,
+.slots {
+  padding: 15px 22px;
+  margin-bottom: 20px;
+
+  background: linear-gradient(135deg, #71aa8e, #629e80);
+  border-radius: 14px;
+
+  box-shadow: 0 5px 14px rgba(55, 90, 70, 0.18);
+  box-sizing: border-box;
+}
+
+.status label,
+.slots label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.status select,
+.slots input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+
+  font-size: 16px;
+}
+
+.btn button {
+  width: 100%;
+  padding: 13px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #4f9275;
+  color: white;
+
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}

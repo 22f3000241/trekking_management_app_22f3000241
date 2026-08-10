@@ -1,0 +1,125 @@
+.users-page {
+  padding: 30px;
+}
+
+.users-page h1 {
+  margin-bottom: 25px;
+  font-size: 32px;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.user-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  transition: 0.2s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.user-header h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.role {
+  font-size: 13px;
+  color: #777;
+  text-transform: capitalize;
+}
+
+.status-badge {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background: #e8f7ee;
+  color: #218739;
+}
+
+.status-badge.inactive {
+  background: #eacece;
+  color: #721111;
+}
+
+.user-info {
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  margin-bottom: 18px;
+}
+
+.user-info p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.user-info strong {
+  color: #555;
+}
+
+.blacklisted {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.not-blacklisted {
+  color: #218739;
+  font-weight: 600;
+}
+
+.user-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.user-actions button {
+  border: none;
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.action-btn {
+  background: #f1f3f5;
+  color: #333;
+}
+
+.action-btn:hover {
+  background: #e2e5e8;
+}
+
+.edit-btn {
+  background: #222;
+  color: white;
+}
+
+.edit-btn:hover {
+  background: #444;
+}

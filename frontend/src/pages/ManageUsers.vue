@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "axios";
-
+import "../assets/users-page.css";
 const users = ref([]);
 
 async function loadUsers() {
@@ -45,37 +45,69 @@ onMounted(() => {
 </script>
 
 <template>
-  <h1>Manage Users</h1>
+  <div class="users-page">
+    <h1>Manage Users</h1>
 
-  <div v-for="user in users" :key="user.id">
-    <h2>{{ user.name }}</h2>
+    <div class="users-grid">
+      <div v-for="user in users" :key="user.id" class="user-card">
+        <div class="user-header">
+          <div>
+            <h2>{{ user.name }}</h2>
+            <span class="role">{{ user.role }}</span>
+          </div>
 
-    <p>Email: {{ user.email }}</p>
+          <span
+            class="status-badge"
+            :class="user.is_active ? 'active' : 'inactive'"
+          >
+            {{ user.is_active ? "Active" : "Deactivated" }}
+          </span>
+        </div>
 
-    <p>Contact: {{ user.contact_number }}</p>
+        <div class="user-info">
+          <p>
+            <strong>Email</strong>
+            {{ user.email }}
+          </p>
 
-    <p>Role: {{ user.role }}</p>
+          <p>
+            <strong>Contact</strong>
+            {{ user.contact_number }}
+          </p>
 
-    <p>
-      Status:
-      {{ user.is_active ? "Active" : "Deactivated" }}
-    </p>
+          <p>
+            <strong>Blacklist</strong>
+            <span
+              :class="user.is_blacklisted ? 'blacklisted' : 'not-blacklisted'"
+            >
+              {{ user.is_blacklisted ? "Blacklisted" : "Not Blacklisted" }}
+            </span>
+          </p>
+        </div>
 
-    <p>
-      Blacklist:
-      {{ user.is_blacklisted ? "Blacklisted" : "Not Blacklisted" }}
-    </p>
+        <div class="user-actions">
+          <button
+            class="action-btn"
+            @click="updateUser(user.id, !user.is_active, user.is_blacklisted)"
+          >
+            {{ user.is_active ? "Deactivate" : "Activate" }}
+          </button>
 
-    <button @click="updateUser(user.id, !user.is_active, user.is_blacklisted)">
-      {{ user.is_active ? "Deactivate" : "Activate" }}
-    </button>
+          <button
+            class="action-btn"
+            @click="updateUser(user.id, user.is_active, !user.is_blacklisted)"
+          >
+            {{ user.is_blacklisted ? "Unblacklist" : "Blacklist" }}
+          </button>
 
-    <button @click="updateUser(user.id, user.is_active, !user.is_blacklisted)">
-      {{ user.is_blacklisted ? "Unblacklist" : "Blacklist" }}
-    </button>
-
-    <button @click="$router.push(`/admin/users/edit/${user.id}`)">Edit</button>
-
-    <hr />
+          <button
+            class="edit-btn"
+            @click="$router.push(`/admin/users/edit/${user.id}`)"
+          >
+            Edit
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>

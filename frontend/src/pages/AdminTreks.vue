@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "axios";
-import "../assets/button.css";
+import "../assets/manage-treks.css";
 const treks = ref([]);
 
 async function loadTreks() {
@@ -68,8 +68,9 @@ onMounted(() => {
 
 <template>
   <h1>Manage Treks</h1>
+  <br />
   <router-link to="/admin/create-trek">
-    <button class="create-button">
+    <button class="create-button1">
       <span>
         <svg
           height="24"
@@ -89,18 +90,25 @@ onMounted(() => {
   </router-link>
   <br /><br /><br />
 
-  <div v-for="trek in treks" :key="trek.id">
-    <h2>{{ trek.name }}</h2>
+  <div class="treks-container">
+    <div v-for="trek in treks" :key="trek.id">
+      <div class="trek-card">
+        <h2>{{ trek.name }}</h2>
 
-    <p>Location : {{ trek.location }}</p>
-    <p>Difficulty : {{ trek.difficulty }}</p>
-    <p>Status : {{ trek.status }}</p>
-    <router-link :to="`/admin/update-trek/${trek.id}`">
-      <button>EDIT</button>
-    </router-link>
-
-    <button @click="deleteTreks(trek.id)">Delete</button>
-
-    <hr />
+        <p>Location : {{ trek.location }}</p>
+        <p>Difficulty : {{ trek.difficulty }}</p>
+        <p>Status : {{ trek.status }}</p>
+        <div class="card-buttons">
+          <div class="btz">
+            <router-link :to="`/admin/update-trek/${trek.id}`">
+              <button>EDIT</button>
+            </router-link>
+          </div>
+          <div class="btz">
+            <button @click="deleteTreks(trek.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>

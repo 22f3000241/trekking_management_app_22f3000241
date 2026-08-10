@@ -43,7 +43,7 @@ onMounted(() => {
 <template>
   <h1>Manage Staff</h1>
   <router-link to="/admin/create-staff">
-    <button class="create-button">
+    <button class="create-button-staff">
       <span>
         <svg
           height="24"
@@ -63,17 +63,18 @@ onMounted(() => {
   </router-link>
 
   <br />
-  <div v-for="staff in staffs" :key="staff.id">
-    <h2>{{ staff.name }}</h2>
-    <p>Email: {{ staff.email }}</p>
-    <p>Contact: {{ staff.contact_number }}</p>
-    <p>Experience: {{ staff.experience_years }}</p>
-    <p>Specialization: {{ staff.specialization }}</p>
-    <router-link :to="`/admin/update-staff/${staff.id}`">
-      <button>Edit</button>
-    </router-link>
-    <button @click="deleteStaff(staff.id)">Delete</button>
 
-    <hr />
+  <div v-for="staff in staffs" :key="staff.id">
+    <div class="user-card">
+      <h2>{{ staff.name }}</h2>
+      <p>Email: {{ staff.email }}</p>
+      <p>Contact: {{ staff.contact_number }}</p>
+      <p>Experience: {{ staff.experience_years }}</p>
+      <p>Specialization: {{ staff.specialization }}</p>
+      <router-link :to="`/admin/update-staff/${staff.id}`">
+        <button class="btz-edit">Edit</button>
+      </router-link>
+      <button class="btz-delete" @click="deleteStaff(staff.id)">Delete</button>
+    </div>
   </div>
 </template>

@@ -1,0 +1,68 @@
+.treks-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+
+  width: 95%;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.trek-card {
+  padding: 25px;
+  border-radius: 15px;
+  background: #8a958a;
+  border: 1px solid #ddd;
+
+  box-shadow: 0 5px 15px rgba(208, 187, 187, 0.08);
+
+  box-sizing: border-box;
+}
+
+.trek-card h2 {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.trek-card p {
+  margin: 12px 0;
+}
+.card-buttons {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.card-buttons .btz {
+  flex: 1;
+}
+
+.card-buttons .btz a,
+.card-buttons .btz button {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-buttons .btz:first-child a {
+  background: #4f9275;
+  color: white;
+  text-decoration: none;
+}
+
+.card-buttons .btz:last-child button {
+  background: #c85c5c;
+  color: white;
+}

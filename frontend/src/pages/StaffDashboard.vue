@@ -2,7 +2,6 @@
 import { ref, onMounted } from "vue";
 import axios from "axios";
 import "../assets/instructor-page.css";
-
 const treks = ref([]);
 const participants = ref([]);
 
@@ -49,7 +48,7 @@ onMounted(() => {
         </router-link>
 
         <router-link :to="`/staff/update-trek/${trek.id}`">
-          <button class="btn">Update</button>
+          <button class="btm">Update</button>
         </router-link>
       </div>
     </div>

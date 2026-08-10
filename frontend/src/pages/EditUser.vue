@@ -2,7 +2,7 @@
 import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import axios from "axios";
-
+import "../assets/edit-user.css";
 const route = useRoute();
 const router = useRouter();
 
@@ -63,32 +63,31 @@ onMounted(() => {
 </script>
 
 <template>
-  <h1>Edit User</h1>
+  <div class="user-card">
+    <div class="edit-user">
+      <h1>Edit User</h1>
+    </div>
 
-  <hr />
+    <div class="edit-user">
+      <label>Name:</label>
+      <input v-model="name" type="text" />
+    </div>
 
-  <label>Name:</label>
-  <br />
+    <br /><br />
+    <div class="edit-user">
+      <label>Email:</label>
+      <input v-model="email" type="email" />
+    </div>
+    <br />
 
-  <input v-model="name" type="text" />
+    <div class="edit-user">
+      <label>Contact Number:</label>
+      <input v-model="contactNumber" type="text" />
+    </div>
+    <br /><br />
 
-  <br /><br />
+    <button class="btn-save" @click="saveUser">Save Changes</button>
 
-  <label>Email:</label>
-  <br />
-
-  <input v-model="email" type="email" />
-
-  <br /><br />
-
-  <label>Contact Number:</label>
-  <br />
-
-  <input v-model="contactNumber" type="text" />
-
-  <br /><br />
-
-  <button @click="saveUser">Save Changes</button>
-
-  <button @click="cancelEdit">Cancel</button>
+    <button class="btn-cancel" @click="cancelEdit">Cancel</button>
+  </div>
 </template>
