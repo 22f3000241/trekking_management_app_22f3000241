@@ -8,14 +8,13 @@ celery = Celery(
     include=["tasks"]
 )
 
-'''
+
 celery.conf.beat_schedule = {
     "monthly-report": {
         "task": "tasks.generate_monthly_report",
         "schedule": 60.0,
     },
 }
-
 '''
 celery.conf.beat_schedule = {
 
@@ -34,4 +33,5 @@ celery.conf.beat_schedule = {
         ),
     },
 }
+'''
 #crontab(hour=8, minute=0)
