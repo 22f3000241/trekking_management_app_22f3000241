@@ -35,21 +35,22 @@ onMounted(() => {
 </script>
 <template>
   <div class="instructor-page">
-    <h1>Assigned Treks</h1>
+    <h1>Staff Dashboard</h1>
     <hr />
-    <div v-for="trek in treks" :key="trek.id" class="trek-card">
-      <h2>{{ trek.name }}</h2>
-      <p>Location: {{ trek.location }}</p>
-      <p>Status: {{ trek.status }}</p>
-      <p>Available Slots: {{ trek.available_slots }}</p>
-      <div class="actions">
-        <router-link :to="`/staff/participants/${trek.id}`">
-          <button class="btn">Participants</button>
-        </router-link>
-
-        <router-link :to="`/staff/update-trek/${trek.id}`">
-          <button class="btm">Update</button>
-        </router-link>
+    <div v-for="trek in treks" :key="trek.id">
+      <div class="user-card">
+        <h2>{{ trek.name }}</h2>
+        <p>Location: {{ trek.location }}</p>
+        <p>Status: {{ trek.status }}</p>
+        <p>Available Slots: {{ trek.available_slots }}</p>
+        <div class="actions">
+          <router-link :to="`/staff/participants/${trek.id}`">
+            <button class="btn-marquee">Participants</button>
+          </router-link>
+          <router-link :to="`/staff/update-trek/${trek.id}`">
+            <button class="update-btn">Update</button>
+          </router-link>
+        </div>
       </div>
     </div>
   </div>

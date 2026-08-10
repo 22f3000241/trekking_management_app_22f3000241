@@ -25,75 +25,95 @@ const router = createRouter({
     {
       path: "/",
       component: Home,
+      meta: { showNavbar: true },
     },
+
     {
       path: "/login",
       component: Login,
+      meta: { showNavbar: true },
     },
+
     {
       path: "/register",
       component: Register,
+      meta: { showNavbar: true },
     },
     {
       path: "/treks",
       component: Treks,
+      meta: { showNavbar: true },
     },
     {
       path: "/admin",
       component: AdminDashboard,
+      meta: { showNavbar: false },
     },
     {
       path: "/trekker",
       component: TrekkerDashboard,
+      meta: { showNavbar: false },
     },
     {
       path: "/staff",
       component: StaffDashboard,
+      meta: { showNavbar: true },
     },
     {
       path: "/admin/treks",
       component: AdminTreks,
+      meta: { showNavbar: false },
     },
     {
       path: "/admin/create-trek",
       component: CreateTrek,
+      meta: { showNavbar: false },
     },
     {
       path: "/admin/update-trek/:id",
       component: UpdateTrek,
+      meta: { showNavbar: false },
     },
     {
       path: "/staff/participants/:id",
       component: Participants,
+      meta: { showNavbar: false },
     },
     {
       path: "/staff/update-trek/:id",
       component: UpdateStaffTrek,
+      meta: { showNavbar: false },
     },
     {
       path: "/admin/staff",
       component: ManageStaff,
+      meta: { showNavbar: false },
     },
     {
       path: "/admin/create-staff",
       component: CreateStaff,
+      meta: { showNavbar: false },
     },
     {
       path: "/admin/update-staff/:id",
       component: UpdateStaff,
+      meta: { showNavbar: false },
     },
 
     {
       path: "/admin/users",
       component: ManageUsers,
+      meta: { showNavbar: false },
     },
     {
       path: "/trekker/profile",
       component: Profile,
+      meta: { showNavbar: false },
     },
     {
       path: "/admin/users/edit/:id",
       component: EditUser,
+      meta: { showNavbar: false },
     },
   ],
 });

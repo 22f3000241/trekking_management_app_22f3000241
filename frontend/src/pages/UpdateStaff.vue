@@ -2,7 +2,7 @@
 import { ref, onMounted } from "vue";
 import axios from "axios";
 import { useRoute, useRouter } from "vue-router";
-
+import "../assets/staff-update.css";
 const route = useRoute();
 const router = useRouter();
 
@@ -67,34 +67,41 @@ async function updateStaff() {
 
 <template>
   <h1>Update Staff</h1>
+  <div class="user-card">
+    <div class="form-group">
+      <label class="user-info">Name</label><br />
+      <input type="text" v-model="name" />
+    </div>
 
-  <label>Name</label><br />
-  <input v-model="name" />
-  <br /><br />
+    <div class="form-group">
+      <label class="user-info">Email</label><br />
+      <input type="email" v-model="email" />
+    </div>
 
-  <label>Email</label><br />
-  <input v-model="email" />
-  <br /><br />
+    <div class="form-group">
+      <label class="user-info">Contact Number</label><br />
+      <input type="number" v-model="contactNumber" />
+    </div>
 
-  <label>Contact Number</label><br />
-  <input v-model="contactNumber" />
-  <br /><br />
+    <div class="form-group">
+      <label class="user-info">Experience</label><br />
+      <input type="number" v-model="experienceYears" />
+    </div>
 
-  <label>Experience</label><br />
-  <input type="number" v-model="experienceYears" />
-  <br /><br />
+    <div class="form-group">
+      <label class="user-info">Specialization</label><br />
+      <input type="text" v-model="specialization" />
+    </div>
 
-  <label>Specialization</label><br />
-  <input v-model="specialization" />
-  <br /><br />
+    <div class="checkbox-group">
+      <label class="user-info">Active</label>
+      <input type="checkbox" v-model="isActive" />
+    </div>
+    <div class="checkbox-group">
+      <label class="user-info">Blacklisted</label>
+      <input type="checkbox" v-model="isBlacklisted" />
+    </div>
 
-  <label>Active</label>
-  <input type="checkbox" v-model="isActive" />
-  <br /><br />
-
-  <label>Blacklisted</label>
-  <input type="checkbox" v-model="isBlacklisted" />
-  <br /><br />
-
-  <button @click="updateStaff">Update Staff</button>
+    <button class="update-btn" @click="updateStaff">Update Staff</button>
+  </div>
 </template>

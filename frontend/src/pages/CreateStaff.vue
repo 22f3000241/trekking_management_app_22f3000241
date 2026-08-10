@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import axios from "axios";
 import { useRouter } from "vue-router";
-
+import "../assets/create-staff.css";
 const router = useRouter();
 const name = ref("");
 const email = ref("");
@@ -39,18 +39,25 @@ async function createStaff() {
 
 <template>
   <h1>Create Staff</h1>
-
-  <label>Name</label><br />
-  <input v-model="name" />
-  <br /><br />
-  <label>Email</label><br />
-  <input v-model="email" />
-  <br /><br />
-  <label>Contact Number</label><br />
-  <input v-model="contactNumber" />
-  <br /><br />
-  <label>Password</label><br />
-  <input type="password" v-model="password" />
-  <br /><br />
-  <button @click="createStaff">Create Staff</button>
+  <div class="user-card">
+    <div class="form-group">
+      <label class="user-info">Name</label><br />
+      <input type="text" v-model="name" />
+    </div>
+    <div class="form-group">
+      <label class="user-info">Email</label><br />
+      <input type="email" v-model="email" />
+    </div>
+    <div class="form-group">
+      <label class="user-info">Contact Number</label><br />
+      <input type="text" v-model="contactNumber" />
+    </div>
+    <div class="form-group">
+      <label class="user-info">Password</label><br />
+      <input type="password" v-model="password" />
+    </div>
+    <button class="create-button-staff" @click="createStaff">
+      Create Staff
+    </button>
+  </div>
 </template>

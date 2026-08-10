@@ -17,24 +17,33 @@ const totalSlots = ref("");
 const startDate = ref("");
 const endDate = ref("");
 const assignedStaffId = ref("");
-
+const staff = ref([]);
 onMounted(async () => {
   try {
-    const response = await axios.get(
+    const trekResponse = await axios.get(
       `http://localhost:5000/api/admin/treks/${trekId}`,
       {
         withCredentials: true,
       },
     );
 
-    name.value = response.data.name;
-    location.value = response.data.location;
-    difficulty.value = response.data.difficulty;
-    durationDays.value = response.data.duration_days;
-    totalSlots.value = response.data.total_slots;
-    startDate.value = response.data.start_date;
-    endDate.value = response.data.end_date;
-    assignedStaffId.value = response.data.assigned_staff_id;
+    name.value = trekResponse.data.name;
+    location.value = trekResponse.data.location;
+    difficulty.value = trekResponse.data.difficulty;
+    durationDays.value = trekResponse.data.duration_days;
+    totalSlots.value = trekResponse.data.total_slots;
+    startDate.value = trekResponse.data.start_date;
+    endDate.value = trekResponse.data.end_date;
+    assignedStaffId.value = trekResponse.data.assigned_staff_id;
+
+    const staffResponse = await axios.get(
+      "http://localhost:5000/api/admin/staff",
+      {
+        withCredentials: true,
+      },
+    );
+
+    staff.value = staffResponse.data;
   } catch (error) {
     console.log(error);
   }
@@ -83,56 +92,68 @@ async function updateTrek() {
 </script>
 
 <template>
-  <form>
-    <div class="update-trek">
-      <h1>Update Trek</h1>
-      <div class="label">
-        <label>Name</label><br />
-        <input v-model="name" />
-      </div>
-
-      <div class="label">
-        <label>Location</label><br />
-        <input v-model="location" />
-      </div>
-
-      <div class="label">
-        <label>Difficulty</label><br />
-        <select v-model="difficulty">
-          <option value="Easy">Easy</option>
-          <option value="Moderate">Moderate</option>
-          <option value="Hard">Hard</option>
-        </select>
-      </div>
-
-      <div class="label">
-        <label>Duration</label><br />
-        <input type="number" v-model="durationDays" />
-      </div>
-
-      <div class="label">
-        <label>Total Slots</label><br />
-        <input type="number" v-model="totalSlots" />
-      </div>
-
-      <div class="label">
-        <label>Start Date</label><br />
-        <input type="date" v-model="startDate" />
-      </div>
-
-      <div class="label">
-        <label>End Date</label><br />
-        <input type="date" v-model="endDate" />
-      </div>
-
-      <div class="label">
-        <label>Assigned Staff</label><br />
-        <input type="number" v-model="assignedStaffId" />
-      </div>
-
-      <div class="btn">
-        <button @click="updateTrek">Update Trek</button>
-      </div>
+  <div class="update-trek">
+    <h1>Update Trek</h1>
+    <div class="label">
+      <label>Name</label><br />
+      <input v-model="name" />
     </div>
-  </form>
+    <br /><br />
+
+    <div class="label">
+      <label>Location</label><br />
+      <input v-model="location" />
+    </div>
+    <br /><br />
+
+    <div class="label">
+      <label>Difficulty</label><br />
+      <select v-model="difficulty">
+        <option value="Easy">Easy</option>
+        <option value="Moderate">Moderate</option>
+        <option value="Hard">Hard</option>
+      </select>
+    </div>
+    <br /><br />
+
+    <div class="label">
+      <label>Duration</label><br />
+      <input type="number" v-model="durationDays" />
+    </div>
+    <br /><br />
+
+    <div class="label">
+      <label>Total Slots</label><br />
+      <input type="number" v-model="totalSlots" />
+    </div>
+    <br /><br />
+
+    <div class="label">
+      <label>Start Date</label><br />
+      <input type="date" v-model="startDate" />
+    </div>
+    <br /><br />
+
+    <div class="label">
+      <label>End Date</label><br />
+      <input type="date" v-model="endDate" />
+    </div>
+    <br /><br />
+
+    <div class="label">
+      <label>Assigned Staff</label><br />
+
+      <select v-model="assignedStaffId">
+        <option value="">Select Staff</option>
+
+        <option v-for="person in staff" :key="person.id" :value="person.id">
+          ID:{{ person.id }} - {{ person.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="btn">
+      <button @click="updateTrek">Update Trek</button>
+    </div>
+  </div>
 </template>

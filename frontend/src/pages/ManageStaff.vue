@@ -42,6 +42,7 @@ onMounted(() => {
 
 <template>
   <h1>Manage Staff</h1>
+  <br />
   <router-link to="/admin/create-staff">
     <button class="create-button-staff">
       <span>

@@ -1,11 +1,10 @@
 <script setup>
+import { useRoute } from "vue-router";
 import Navbar from "./components/Navbar.vue";
+const route = useRoute();
 </script>
 
 <template>
-  <Navbar />
-  <h1>Trekking Management</h1>
-  <br />
-
+  <Navbar v-if="route.meta.showNavbar" />
   <router-view />
 </template>

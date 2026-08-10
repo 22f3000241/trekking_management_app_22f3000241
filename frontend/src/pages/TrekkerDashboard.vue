@@ -10,6 +10,7 @@ const bookings = ref([]);
 const searchLocation = ref("");
 const searchDifficulty = ref("");
 const searchDuration = ref("");
+const username = ref("");
 
 async function loadTreks() {
   try {
@@ -18,6 +19,18 @@ async function loadTreks() {
     });
 
     treks.value = response.data;
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+async function loadProfile() {
+  try {
+    const response = await axios.get("http://localhost:5000/api/profile", {
+      withCredentials: true,
+    });
+
+    username.value = response.data.name;
   } catch (error) {
     console.log(error);
   }
@@ -87,6 +100,7 @@ const filteredTreks = computed(() => {
 onMounted(() => {
   loadTreks();
   loadBookings();
+  loadProfile();
 });
 
 async function exportBookings() {
@@ -124,6 +138,8 @@ async function checkExportStatus(taskId) {
 </script>
 
 <template>
+  <h1>Welcome, {{ username }}</h1>
+  <br />
   <router-link to="/trekker/profile">
     <button class="create-button">Profile</button>
   </router-link>
