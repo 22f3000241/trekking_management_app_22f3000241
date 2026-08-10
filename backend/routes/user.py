@@ -29,14 +29,12 @@ def create_booking():
     user_id = session.get("user_id")
 
     if user_id is None:
-        return jsonify({"message": "Please login"}),401
-    
+        return jsonify({"message": "Please login"}),401 
     user = User.query.get(user_id)
 
     if user is None:
         session.clear()
-        return jsonify({"message": "User not found"}),404
-    
+        return jsonify({"message": "User not found"}),404   
     if user.role != "trekker":
         return jsonify({"message": "Access denied"}),403
 
@@ -51,14 +49,12 @@ def create_booking():
     trek_id = data.get("trek_id") 
 
     
-
     trek = Trek.query.get(trek_id)
 
     if trek is None:
         return jsonify({"message": "Trek not found"}),404
     
     existing = Booking.query.filter_by(user_id=user_id,trek_id=trek_id).first()
-
     if trek.status != "OPEN":
         return jsonify({"message": "Trek is not available"}), 400
 
@@ -67,11 +63,9 @@ def create_booking():
 
     if existing:
         return jsonify({"message": "You have already booked this trek"}), 400
-
     book = Booking(user_id=user_id,trek_id=trek.id)
 
     try:
-
         db.session.add(book)
         trek.available_slots-=1
         db.session.commit()
@@ -81,9 +75,7 @@ def create_booking():
     except Exception:
         db.session.rollback()
         return jsonify({"message": "Booking Failed"}),500
-
-
-    
+  
         
 @user_bp.route("/api/bookings", methods=["GET"])
 def view_bookings():
@@ -101,19 +93,14 @@ def view_bookings():
         
     if user.role != "trekker":
         return jsonify({"message": "Access denied"}),403
-    
 
     booked = Booking.query.filter_by(user_id=user_id).all()
 
     result=[]
-
     for booking in booked:
         result.append({"booking_id":booking.id,"trek_name":booking.trek.name, "location": booking.trek.location,"booking_date": booking.booking_date.strftime("%d %b %Y, %I:%M %p"), "status":booking.status})
 
     return jsonify(result),200
-
-
-
 
 @user_bp.route("/api/bookings/<int:booking_id>", methods=["DELETE"])
 def cancel_booking(booking_id):
@@ -122,8 +109,7 @@ def cancel_booking(booking_id):
     if user_id is None:
         return jsonify({"message": "Please login"}),401
             
-    user = User.query.get(user_id)
-        
+    user = User.query.get(user_id)       
     if user is None:
         session.clear()
         return jsonify({"message": "User not found"}),404
@@ -133,7 +119,6 @@ def cancel_booking(booking_id):
 
     
     booking = Booking.query.get(booking_id)
-
     if booking is None:
         return jsonify({"message": "Booking not found"}),404
 
@@ -154,7 +139,6 @@ def export_bookings():
 
     if user_id is None:
         return jsonify({"message": "Please login"}), 401
-
     user = User.query.get(user_id)
 
     if user is None:
@@ -172,7 +156,6 @@ def export_bookings():
 @user_bp.route("/api/bookings/export/<task_id>", methods=["GET"])
 def export_status(task_id):
     user_id = session.get("user_id")
-
     if user_id is None:
         return jsonify({"message": "Please login"}), 401
     result = AsyncResult(task_id, app=celery)

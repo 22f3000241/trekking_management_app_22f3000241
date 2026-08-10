@@ -244,27 +244,7 @@ def create_staff():
     return jsonify({"message": "Staff created successfully","staff_id": new_staff.id}),201
     
 
-@admin_bp.route("/api/admin/staff", methods=["GET"])
-def get_staff():
-    user_id = session.get("user_id")
-    if user_id is None:
-        return jsonify({"message": "Please login"}),401
-    user = User.query.get(user_id)
-    if user is None:
-        session.clear()
-        return jsonify({"message": "User not found"}),404
-    if user.role != "admin":
-        return jsonify({"message": "Access denied"}),403  
-    
-    staffs = User.query.filter_by(role="staff").all()
-    
-    staff_list=[]
 
-    for staff in staffs:
-        staff_list.append({"id": staff.id,"name": staff.name,"email": staff.email,"password": staff.password,"contact_number": staff.contact_number,"experience_years": staff.experience_years,"specialization": staff.specialization,"is_active": staff.is_active,"is_blacklisted": staff.is_blacklisted})
-    
-
-    return jsonify(staff_list),200
 
 
 @admin_bp.route("/api/admin/update-staff/<int:staff_id>", methods=["PUT"])
@@ -537,4 +517,31 @@ def get_user_by_id(user_id):
         "role": user.role,
         "is_active": user.is_active,
         "is_blacklisted": user.is_blacklisted
-    }), 200
+    }),200
+
+@admin_bp.route("/api/admin/staff", methods=["GET"])
+def get_staff():
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"message": "Please login"}), 401
+    user = User.query.get(user_id)
+    if user is None:
+        session.clear()
+        return jsonify({"message": "User not found"}), 404
+    if user.role != "admin":
+        return jsonify({"message": "Access denied"}), 403
+
+    staff = User.query.filter_by(role="staff").all()
+
+    result = []
+
+    for person in staff:
+        result.append({
+            "id": person.id,
+            "name": person.name,
+            "email": person.email,
+            "specialization": person.specialization
+        })
+
+    return jsonify(result), 200
